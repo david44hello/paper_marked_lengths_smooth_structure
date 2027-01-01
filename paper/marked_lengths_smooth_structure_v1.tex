@@ -1,0 +1,853 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Kasilingam's (2015) Marked-Length Diffeomorphism Problem Is Solved in All Odd Dimensions},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\usepackage{array}
+\newtheorem{question}[theorem]{Question}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Hess}{Hess}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bd}{\partial}
+\newcommand{\ft}{\tilde f}
+\newcommand{\Gt}{\tilde G}
+\newcommand{\Ht}{\tilde H}
+\newcommand{\TO}{\mathrm{Top}/\mathrm{O}}
+\newcommand{\Wc}{\mathcal W}
+\newcommand{\Fc}{\mathcal F}
+\newcommand{\Vc}{\mathcal V}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[Marked lengths and the smooth structure]{Kasilingam's (2015) Marked-Length Diffeomorphism Problem Is Solved in All Odd Dimensions}
+\author{Dave Goel}
+\subjclass[2020]{Primary 53C24; Secondary 57R55, 37D40, 53C60}
+\keywords{marked length spectrum, Burns--Katok conjecture, negative curvature, exotic smooth structures, smoothing theory, convex cocompact actions, geodesic flow, Finsler metrics}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25866978}{January 1, 2027, 13:25 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/CXBQG.RGZWV}{mathpreprints.org/\detokenize{CXBQG.RGZWV}}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Burns and Katok conjectured in 1985 that the marked length spectrum determines a closed negatively curved manifold up to isometry. We show that in all odd dimensions it determines the manifold up to diffeomorphism: equal marked lengths force diffeomorphic manifolds. In these dimensions this answers a question in Kasilingam's survey (2015), and the conjecture becomes a question about two metrics on one manifold. In every dimension $n\ge5$ we show that two closed negatively curved manifolds $M$ and $N$ with the same marked length spectrum are piecewise linearly homeomorphic, and that $N$ is diffeomorphic to the connected sum of $M$ with a homotopy sphere that is divisible by the Euler characteristic $\chi(M)$ in the group of homotopy spheres. For $n=4$ the products $M\times S^1$ and $N\times S^1$ are diffeomorphic. The same is true if the geodesic flows are orbit equivalent by a $C^1$ diffeomorphism. So for every $n\ge6$ there are closed manifolds $M$ and $N$ of dimension $n$ that admit metrics of negative curvature and are homeomorphic and not diffeomorphic such that the geodesic flows are orbit equivalent for all negatively curved metrics on $M$ and $N$, but never by a $C^1$ diffeomorphism. We also describe what a counterexample to the conjecture would look like. The fundamental group acts diagonally on the product of the universal covers of $M$ and $N$. We show that this action is convex cocompact if and only if the marked length spectra are proportional. For closed negatively curved manifolds this is the exact condition under which a question of Delzant has a positive answer, and it follows that a conjecture of Dey and Liu (2024) is equivalent to the one of Burns and Katok. If the spectra are equal, then the smallest closed convex invariant set has constant width, its boundary is a union of complete geodesics, and the manifolds are isometric in the given marking if and only if it has no interior points. Finally we consider the Finsler metrics with the same geodesic flow as $N$. Among them the Riemannian metrics are exactly the minima of an explicit volume functional, and they are its only critical points. We do not prove a new case of the conjecture of Burns and Katok.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/CXBQG.RGZWV}{mathpreprints.org/\detokenize{CXBQG.RGZWV}} and \href{https://github.com/david44hello/paper_marked_lengths_smooth_structure/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2027-01-01, 13:25 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25866978}{doi:10.5281/zenodo.25866978} (latest \href{https://doi.org/10.5281/zenodo.25866977}{25866977}) \textperiodcentered{} \href{https://github.com/david44hello/paper_marked_lengths_smooth_structure/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_marked_lengths_smooth_structure/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+All manifolds in this paper are smooth and connected, and all Riemannian metrics are smooth. Let $M$ be a closed Riemannian manifold of negative sectional curvature. Every nontrivial free homotopy class of loops in $M$ contains exactly one closed geodesic, and the \emph{marked length spectrum} of $M$ assigns its length to each class. Two closed negatively curved manifolds $M$ and $N$ have \emph{the same marked length spectrum} if there is an isomorphism $\theta:\pi_1(M)\to\pi_1(N)$, the \emph{marking}, such that for every $\gamma\ne1$ in $\pi_1(M)$ the closed geodesics in the free homotopy classes of $\gamma$ and $\theta(\gamma)$ have the same length. Burns and Katok \cite[Problem~3.1]{BK} conjectured in 1985 that $M$ and $N$ are then isometric, by an isometry that induces $\theta$. In dimension $n\ge4$ this is open in general.
+
+We ask two questions. What do $M$ and $N$ have in common if their marked length spectra are equal? And what would a counterexample look like? Part~1 answers the first question for the smooth structure: in odd dimensions $M$ and $N$ are diffeomorphic. Parts~2 and~3 give two descriptions of a possible counterexample, by a convex set in the product of the universal covers and by a volume functional on Finsler metrics. We do not prove a new case of the conjecture.
+
+\subsection*{Equal lengths and the smooth structure}
+
+Farrell and Jones \cite{FJ1,FJ3} proved that closed negatively curved manifolds of dimension $n\ge5$ with isomorphic fundamental groups are homeomorphic. They need not be diffeomorphic, also by Farrell and Jones \cite{FJ2}. By Gromov \cite{Gr} their geodesic flows always have the same orbits up to a homeomorphism. So neither the topology nor the orbits of the geodesic flow determine the smooth structure. Kasilingam \cite[Problem~7.5]{Ka} asked whether closed negatively curved manifolds with the same marked length spectrum must be diffeomorphic.
+
+\begin{theorem}\label{thm:odd}
+Let $n\ge3$ be odd, and let $M$, $N$ be closed Riemannian manifolds of negative sectional curvature and of dimension $n$ with the same marked length spectrum for the marking $\theta$. Then there is a diffeomorphism $M\to N$ that induces $\theta$.
+\end{theorem}
+
+So for odd $n$ the conjecture of Burns and Katok is the following statement about one manifold: if two negatively curved metrics $g_0$, $g_1$ on $M$ give every free homotopy class the same length, then there is a diffeomorphism $F$ of $M$, homotopic to the identity, with $F^*g_1=g_0$. Table~\ref{tab:known} shows what we know in all dimensions.
+
+\begin{table}[ht]
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.34\textwidth}>{\raggedright\arraybackslash}p{0.42\textwidth}@{}}
+\toprule
+dimension $n$ & isomorphic fundamental groups & the same marked length spectrum\\
+\midrule
+$2$, $3$ & diffeomorphic & isometric \cite{O,Cr,DA}\\
+$4$ & not known whether homeomorphic & $M\times S^1$, $N\times S^1$ diffeomorphic \textbf{(new)}\\
+odd $n\ge5$ & homeomorphic, but for $n\ge7$ not always diffeomorphic & diffeomorphic \textbf{(new)}\\
+$6$, $12$, $56$ & homeomorphic, not always diffeomorphic & diffeomorphic \textbf{(new)}\\
+other even $n\ge8$ & homeomorphic, not always diffeomorphic & $N$ diffeomorphic to $M\#\Sigma$ with $\Sigma\in\chi(M)\Theta_n$ \textbf{(new)}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Two closed negatively curved manifolds $M$ and $N$. In the last row $\Sigma$ is a homotopy sphere, and $M$ and $N$ are piecewise linearly homeomorphic.}\label{tab:known}
+\end{table}
+
+For $n\ge5$ Theorem~\ref{thm:odd} is a special case of a theorem on geodesic flows. Let $SM$ be the unit tangent bundle of $M$ and $\phi_t$ the geodesic flow. Two vectors $v,w\in SM$ are in the same leaf of the \emph{weak stable foliation} $\Wc_M$ if there is $s\in\R$ such that the distance of $\phi_tv$ and $\phi_{t+s}w$ tends to zero as $t\to\infty$. The leaves are smooth injectively immersed submanifolds of dimension $n$, and the foliation is in general only H\"older continuous. An \emph{orbit equivalence} is a homeomorphism $SM\to SN$ that maps the orbits of the geodesic flow of $M$ onto the orbits of the geodesic flow of $N$ and preserves their direction. For $n\ge3$ we have $\pi_1(SM)=\pi_1(M)$, so a homeomorphism $H:SM\to SN$ induces an isomorphism $\theta:\pi_1(M)\to\pi_1(N)$, up to conjugation.
+
+For $n\ge5$ let $\Theta_n$ be the finite abelian group of oriented homotopy spheres of dimension $n$ up to orientation preserving diffeomorphisms, with the connected sum \cite{KM}. There is a homeomorphism $M\#\Sigma\to M$ that is the identity outside of a ball, and we use it to identify the fundamental groups. If $M$ is oriented, then $M\#\Sigma$ is formed with this orientation. If $M$ is not orientable, then $M\#\Sigma$ and $M\#(-\Sigma)$ are diffeomorphic.
+
+\begin{theorem}\label{sm:main}
+Let $M$, $N$ be closed Riemannian manifolds of negative sectional curvature and of dimension $n\ge4$. Let $H:SM\to SN$ be a $C^1$ diffeomorphism that maps each leaf of $\Wc_M$ onto a leaf of $\Wc_N$, and let $\theta:\pi_1(M)\to\pi_1(N)$ be the induced isomorphism.
+
+{\rm(a)} If $n\ge5$, then there are a homotopy sphere $\Sigma$, whose class in $\Theta_n$ is divisible by the Euler characteristic $\chi(M)$, and a diffeomorphism $F:M\#\Sigma\to N$ that induces $\theta$.
+
+{\rm(b)} If $n=4$, then there is a diffeomorphism $F:M\times S^1\to N\times S^1$ that induces $\theta\times\mathrm{id}$.
+\end{theorem}
+
+Here the class of $\Sigma$ is divisible by $\chi(M)$ if it has the form $\chi(M)A$ with $A\in\Theta_n$. If $n$ is odd, then $\chi(M)=0$, so $\Sigma$ is the standard sphere and $F$ is a diffeomorphism $M\to N$. More generally this is true if $\chi(M)\Theta_n=0$, for example if the order of $\Theta_n$ divides $\chi(M)$. The proof shows that it is also true if $M$ is not orientable and $\chi(M)$ is even. So $M$ and $N$ are diffeomorphic
+\begin{itemize}[leftmargin=1.5em]
+\item for $n=6$, $n=12$ and $n=56$, since $\Theta_6=\Theta_{12}=0$ \cite{KM} and $\Theta_{56}=0$ by Isaksen, see \cite[Theorem~1.14]{WX} and \cite{IWX},
+\item for $n=8$ if $\chi(M)$ is even, since $\Theta_8=\Z/2$ \cite{KM},
+\item for $n=14$ if $M$ is orientable, since $\Theta_{14}=\Z/2$ \cite{KM} and $\chi(M)$ is even, because the intersection form in the middle dimension is skew-symmetric.
+\end{itemize}
+By the same argument $\Sigma\in2\Theta_n$ if $M$ is orientable and $n\equiv2$ modulo $4$. So for $n=10$ and $M$ orientable only the subgroup of order three of $\Theta_{10}=\Z/6$ is left. If $M$ is not orientable, then $2\Sigma=0$ by Remark~\ref{sm:nonor}. For every $n\ge5$ the manifolds $M$ and $N$ are piecewise linearly homeomorphic, because $\Sigma$ is piecewise linearly homeomorphic to $S^n$. They are also diffeomorphic after one point is removed from each, because $\Sigma$ without a point is diffeomorphic to $\R^n$. We do not know whether $\Sigma$ can be different from $S^n$, see Question~\ref{q:even}.
+
+For $n=4$ it is not known, as far as we know, whether closed negatively curved manifolds with isomorphic fundamental groups are homeomorphic. In case (b) the lift of $F$ to the infinite cyclic covers is a diffeomorphism $M\times\R\to N\times\R$. So $M$ and $N$ are smoothly h-cobordant.
+
+\begin{corollary}\label{sm:flows}
+Let $M$, $N$ be closed Riemannian manifolds of negative sectional curvature and of dimension $n\ge4$, and let $\theta:\pi_1(M)\to\pi_1(N)$ be an isomorphism. The conclusion of Theorem~\ref{sm:main} holds in each of the following cases.
+
+{\rm(a)} There is an orbit equivalence of class $C^1$ with a $C^1$ inverse that induces $\theta$.
+
+{\rm(b)} $M$ and $N$ have the same marked length spectrum, that is, for every $\gamma\ne1$ in $\pi_1(M)$ the closed geodesics in the free homotopy classes of $\gamma$ and $\theta(\gamma)$ have the same length.
+
+\end{corollary}
+
+Theorem~\ref{thm:odd} follows from part (b) for $n\ge5$. For $n=3$ it follows from the theorem of Mostow \cite{Mo} and the geometrization theorem of Perelman \cite{Pe}, and D'Ambrosio \cite{DA} proved that $M$ and $N$ are then even isometric.
+
+\begin{corollary}\label{sm:exotic}
+Let $M$ and $N$ be homeomorphic closed manifolds of dimension $n\ge5$ that admit metrics of negative curvature. Suppose that $N$ is not diffeomorphic to $M\#\Sigma$ for any homotopy sphere $\Sigma$ whose class is divisible by $\chi(M)$. Then, whatever metrics of negative curvature we choose on $M$ and on $N$, the geodesic flows are orbit equivalent, there is no orbit equivalence of class $C^1$ with a $C^1$ inverse, and the marked length spectra are different for every isomorphism of the fundamental groups.
+
+Such pairs exist for every $n\ge6$, and $M$ can be a closed real hyperbolic manifold:
+
+{\rm(a)} For every $n\ge6$ there are such $M$ and $N$ that are not piecewise linearly homeomorphic.
+
+{\rm(b)} For every $n$ with $\Theta_n\ne0$ there is a closed oriented real hyperbolic manifold $M$ of dimension $n$ with $\chi(M)\Theta_n=0$ such that we can take $N=M\#\Sigma$ for every $\Sigma\ne S^n$.
+\end{corollary}
+
+The manifolds $N$ are due to Ontaneda \cite{On} and to Farrell, Jones and Ontaneda \cite{FJO} in (a), and to Farrell and Jones \cite{FJ2} in (b). Another class of pairs is in \cite{FJnon}, see \cite[Theorem~4.13]{Ka}: for $n\ge6$ with $\Theta_{n-1}\ne0$ there are closed real hyperbolic manifolds $M$ and manifolds $N$ of negative curvature that are homeomorphic to $M$ and not diffeomorphic to $M\#\Sigma$ for any $\Sigma\in\Theta_n$. For the hyperbolic metric on $M$ the statement on the lengths is contained in the theorem of Hamenst\"adt \cite{Ha}, and so is the statement on orbit equivalences, by Remark~(c) in Section~\ref{sm:remarks}. Here the metric on $M$ is arbitrary too. For every $\varepsilon>0$ we can choose the pairs in (a) and (b) such that $N$ has a metric with curvature between $-1-\varepsilon$ and $-1+\varepsilon$ \cite{FJ2,FJO}. If $\varepsilon$ is small, then the weak stable foliation of this metric is of class $C^1$ by Hirsch and Pugh \cite{HP}, as it is for the hyperbolic metric on $M$. So the obstruction does not come from a low regularity of the foliations.
+
+\begin{corollary}\label{sm:out}
+Let $M$ be a closed manifold of dimension $n\ge5$ with a metric of negative curvature, and let $\theta$ be an automorphism of $\pi_1(M)$ that preserves the marked length spectrum of this metric, that is, the closed geodesics of $\gamma$ and $\theta(\gamma)$ have the same length for every $\gamma\ne1$. Then $\theta$ is induced by a piecewise linear homeomorphism of $M$. If $\chi(M)\Theta_n=0$, for example if $n$ is odd, then $\theta$ is induced by a diffeomorphism of $M$.
+\end{corollary}
+
+Farrell and Jones \cite{FJout} found closed negatively curved manifolds $M$ and automorphisms of $\pi_1(M)$ that are not induced by diffeomorphisms, and Farrell and Ontaneda \cite{FOout} found such examples for piecewise linear homeomorphisms in every dimension $n\ge6$. By Corollary~\ref{sm:out} the automorphisms in \cite{FOout} do not preserve the marked length spectrum of any negatively curved metric on $M$. For many $n$ this is also true in the example of \cite{FJout}, see Section~\ref{sm:cor}.
+
+\subsection*{What a counterexample would look like: the convex core}
+
+Now let $M$ and $N$ be closed Riemannian manifolds of negative sectional curvature, of any dimension, with an isomorphism of their fundamental groups. So one group $\Gamma$ acts on both universal covers $X$ and $Y$, and on $X\times Y$ by the diagonal action. For $\gamma\in\Gamma$, $\gamma\ne1$, let $\ell_M(\gamma)$ and $\ell_N(\gamma)$ be the lengths of the closed geodesics in the free homotopy classes of $\gamma$.
+
+An action of a discrete group $\Gamma$ on a $\mathrm{CAT}(0)$ space $Z$ is called \emph{convex cocompact} if there is a nonempty closed convex $\Gamma$-invariant set $C\subset Z$ with compact quotient $C/\Gamma$. Kleiner and Leeb \cite{KL} and Quint \cite{Q} showed that in symmetric spaces of higher rank there are very few such actions. Delzant asked whether the diagonal action on the product $X_1\times X_2$ of two $\mathrm{CAT}(0)$ spaces is convex cocompact if $\Gamma$ acts properly and cocompactly on both factors, see \cite[Question~1.1]{DL} and Problem~22 in the list \cite{Kap} that is quoted there. Dey and Liu \cite{DL} proved that this is false in general, because convex cocompactness implies that the marked length spectra are proportional. They write that it would be interesting to find exact conditions. For closed negatively curved manifolds we find them.
+
+\begin{theorem}\label{co:iff}
+Let $M$, $N$, $\Gamma$, $X$ and $Y$ be as above. The diagonal action of $\Gamma$ on $X\times Y$ is convex cocompact if and only if there is $\lambda>0$ with $\ell_N(\gamma)=\lambda\,\ell_M(\gamma)$ for all $\gamma\in\Gamma$, $\gamma\neq1$.
+\end{theorem}
+
+That the lengths are proportional if the action is convex cocompact is the theorem of Dey and Liu \cite[Theorem~1.2]{DL}, which holds for many proper $\mathrm{CAT}(0)$ spaces. Cui and Wan \cite[Theorem~1.10]{CW} improved it. The other direction is new in general. If $\dim X=2$ or if $X$ is a symmetric space, then it follows from the rigidity theorems used in \cite[Corollary~1.5]{DL}. More generally it is clear for every pair for which the conjecture of Burns and Katok is known, because the graph of an isometry is a convex set. Dey and Liu stated the following conjecture and remarked that it follows from the one of Burns and Katok: \emph{if the diagonal action is convex cocompact, then there is a $\Gamma$-equivariant isometry from $X$ to $Y$ with a multiple of its metric} \cite[Conjecture~1.4]{DL}. By Theorem~\ref{co:iff} the two conjectures have the same assumption up to a multiple of the metric of $Y$.
+
+\begin{corollary}\label{co:equivalent}
+The conjecture of Dey and Liu and the conjecture of Burns and Katok are equivalent. More precisely, if $\ell_N=\lambda\,\ell_M$, then the first one holds for $M$ and $N$ if and only if the second one holds for $M$ and the manifold $N$ with all lengths divided by $\lambda$.
+\end{corollary}
+
+Let the marked length spectra of $M$ and $N$ be equal. In Part~2 we study the smallest nonempty closed convex $\Gamma$-invariant set $C\subset X\times Y$, the \emph{convex core} of the pair.
+\begin{itemize}[leftmargin=1.5em]
+\item The boundary of $C$ is a union of complete geodesics, and $C$ has a constant width. If the width is not zero, then these geodesics correspond to the oriented geodesics of $X$. The slices of $C$ in $X$ and in $Y$ are convex bodies of constant width, in the sense that every boundary point has a partner at the distance of the diameter (Theorem~\ref{co:core}). If $C$ has no interior points, then the slices are points. In the Euclidean plane the Reuleaux triangle is a body of constant width.
+\item The width of $C$ is given by the largest cofocal time of the conjugacy of the geodesic flows, which is defined in Section~\ref{co:structure} with Jacobi fields. This gives a sharp inequality for all Jacobi fields of the two manifolds (Theorem~\ref{co:time}).
+\item The two manifolds are isometric in the marking if and only if $C$ has no interior points, and also if and only if a certain explicit function $D$ on $X\times Y$ is convex (Theorem~\ref{co:rigid}). If they are not isometric, and $-\kappa\le\sec_N\le-1$, then the width of $C$ is at least a positive number that depends only on $n$ and $\kappa$ (Corollary~\ref{co:gap}).
+\item Equivariant harmonic maps into $X\times Y$ have their image in $C$ if the image of the fundamental group in $\Gamma$ is not cyclic. So the graph of the harmonic map between the two manifolds that induces the marking lies in $C$ (Theorem~\ref{co:harmonic}, Corollary~\ref{co:graph}).
+\end{itemize}
+So a counterexample to the conjecture of Burns and Katok would give a cocompact convex set with interior points, of constant width, whose boundary is a union of complete geodesics.
+
+\subsection*{Riemannian metrics among Finsler metrics with the same geodesic flow}
+
+The conjecture is false for Finsler metrics, see Burns and Hind \cite{BH} and Cossarini and Sabourau \cite{CoS}. So a proof has to use that both metrics are Riemannian. In Part~3 we fix a closed Riemannian manifold $N$ and consider all Finsler metrics whose geodesic flow is conjugate to the one of $N$ by a map that preserves the canonical contact forms. We define a volume $\Vc$ by the second moments of the unit co-balls. It is at least the volume of $N$ on this class, and equality holds exactly for the Riemannian metrics. If the geodesic flow of $N$ has a dense orbit, for example if $N$ has negative curvature, then the Riemannian metrics are also the only critical points of $\Vc$ in the class (Theorem~\ref{fi:main}). So two closed negatively curved Riemannian manifolds with the same marked length spectrum that are not isometric would be two minima of $\Vc$ on the same level, and there would be no critical point on a higher level. We also compute the second variation (Theorem~\ref{fi:variation}).
+
+\subsection*{Relation to earlier work}
+
+\paragraph{The conjecture of Burns and Katok.} It holds for $n=2$ by Otal \cite{O} and Croke \cite{Cr}, and for $n=3$ there is a preprint by D'Ambrosio \cite{DA}. It holds if one of the manifolds is locally symmetric, by Hamenst\"adt \cite{Ha} with the theorem of Besson, Courtois and Gallot \cite{BCG}, and for metrics that are close to each other, by Guillarmou and Lefeuvre \cite{GL}. Wu and Peng \cite[Corollary~1]{WPB} proved it if the sectional curvatures of one of the manifolds are in an interval $[-\frac32,-1]$ after scaling, and their theorem needs the pinching only on balls. By \cite[Theorem~1.16 and Proposition~1.18]{GoelBZ} it holds for $n\ge3$ if one of the manifolds is orientable and satisfies $-\kappa\le\sec\le-1$, and the covariant derivative of its curvature tensor is small, depending on $n$ and $\kappa$. D'Ambrosio \cite{DAg} proved it for all metrics outside of a set of infinite codimension, and \cite{GoelCA} shows that it holds for an open dense set of metrics. For $n\ge4$ it is open in general. In \cite[Theorem~A]{GoelCA} it is also shown that for a given $N$ there are at most finitely many $M$ with the same marked length spectrum, up to isometry. This does not say that they are diffeomorphic to $N$.
+
+\paragraph{Smooth structures.} In \cite{FJ2} Farrell and Jones showed that for a closed hyperbolic manifold $M$ and an exotic sphere $\Sigma$ there is a finite cover $\hat M$ such that $\hat M\#\Sigma$ is not diffeomorphic to $\hat M$ and has a metric with curvature close to $-1$. Examples that are not piecewise linearly homeomorphic are due to Ontaneda for $n=6$ \cite{On} and to Farrell, Jones and Ontaneda for all $n\ge6$ \cite{FJO}. For surveys see \cite{FO,Ka}. By Theorem~\ref{thm:odd} and Corollary~\ref{sm:flows} the answer to the question of Kasilingam \cite[Problem~7.5]{Ka} is yes for odd $n$ and for $n=6$, $12$ and $56$, for $n=8$ if $\chi(M)$ is even, and for $n=14$ if $M$ is orientable. In the remaining cases with $n\ge8$ even the question is reduced to the homotopy sphere $\Sigma$, and for $n=4$ we only know the statement on the products with $S^1$. In a preprint Biswas \cite{Bi} states that closed negatively curved manifolds with the same marked length spectrum are bi-Lipschitz homeomorphic. For $n\ne4$ a statement of this kind does not see the smooth structure, since homeomorphic closed smooth manifolds of dimension $n\ne4$ are bi-Lipschitz homeomorphic by Sullivan \cite{Su}. The examples of Farrell, Jones and Ontaneda show that harmonic maps, the Ricci flow and other methods do not always give diffeomorphisms.
+
+\paragraph{Conjugacies of geodesic flows.} Their regularity is studied in many papers, see Hamenst\"adt \cite{Ha2} and Gogolev and Rodriguez Hertz \cite{GRH}. In \cite{GRH} it is noted that the unit tangent bundles are diffeomorphic if there is a conjugacy of class $C^1$. This alone does not give a diffeomorphism between $M$ and $N$. By D'Ambrosio \cite{DA} a conjugacy between contact Anosov flows that preserves the time is of class $C^1$, and by Wu and Peng \cite{WP} and \cite{GoelS} it is smooth. So it is a strict contact diffeomorphism of the unit cotangent bundles. That cotangent bundles can see exotic smooth structures is known in symplectic geometry: by Abouzaid \cite{Ab} the cotangent bundle of an exotic sphere of dimension $4j+1$ that does not bound a parallelizable manifold is not symplectomorphic to the one of the standard sphere, and Ekholm, Kragh and Smith \cite{EKS} extended this to homotopy spheres of all odd dimensions from five on. We did not find a result on smooth structures like Theorem~\ref{sm:main} in the literature, nor a converse of the theorem of Dey and Liu. Earlier work on the functional $\Vc$ and on Finsler metrics is discussed in Section~\ref{fi:results}.
+
+\paragraph{Organization.} Section~\ref{sec:idea} explains the ideas of the proofs. Part~1 (Sections~\ref{sm:fronts} to~\ref{sm:remarks}) proves the results on smooth structures, Part~2 (Sections~\ref{co:structure} to~\ref{co:remarks}) those on the convex core, and Part~3 (Sections~\ref{fi:results} to~\ref{fi:remarks}) those on Finsler metrics. Section~\ref{sec:questions} collects open questions. The three parts can be read independently of each other. Some letters, such as $D$, $E$, $G$, $H$, $K$, $P$, $Q$, $V$, $W$, $X$, $\theta$, $\kappa$, $\lambda$, $\rho$, $\psi$ and $\tau$, do not have the same meaning in all parts, and each part says what they mean.
+
+\section{Ideas of the proofs}\label{sec:idea}
+
+\paragraph{1. Moving the vertex of the cone (Theorem~\ref{sm:main}).} Let $X$ and $Y$ be the universal covers and $\Gamma$ the fundamental group. The identification of the boundaries at infinity gives for each $x\in X$ a homeomorphism from the sphere $S_xX$ to a unit sphere of $Y$. The cone over this homeomorphism describes, up to isotopy, the difference between the smooth structures of $M$ and $N$ near $x$. In general it is only a homeomorphism. If the map $H$ between the unit tangent bundles is of class $C^1$, then we can replace the homeomorphism of spheres by a \emph{diffeomorphism}: we follow the geodesics of $H(S_xX)$ for a long but finite time. The cone over a diffeomorphism of spheres is in general not smooth at the vertex, but it is smooth everywhere else. So we move the vertex in the direction of a unit vector $v\in S_xX$ and find a linear map. This removes the obstruction over $SM$, and over $M$ if $M$ has a vector field without zeros, as in odd dimensions. In general a vector field has zeros, $\chi(M)$ of them if they are counted with signs, and each of them contributes the same homotopy sphere up to the sign. We call this argument \emph{moving the vertex of the cone} (Lemma~\ref{sm:vertex}). It can be used whenever a homeomorphism of vector bundles is a cone over $C^1$ diffeomorphisms of spheres whose derivatives depend continuously on the base point.
+
+\paragraph{2. Convex sets from Busemann functions (Theorems~\ref{co:iff} and~\ref{co:rigid}).} If the marked length spectra are equal, then the Busemann functions of $X$ and $Y$ can be compared. Let $D(x,y)$ be the largest difference of the two Busemann functions, over all points at infinity. We show that $D$ is convex where it is larger than a constant $T$, the largest cofocal time of the conjugacy. So the sets $\{D\le s\}$, $s\ge T$, are convex, and this is the new direction of Theorem~\ref{co:iff}. For the structure of the smallest convex set $C$ we use that a complete geodesic at a bounded distance from a closed convex set has a parallel in this set. Let $c$ and $c'$ be geodesics of $X$ and $Y$ with the same end points at infinity. In negative curvature the only parallels of the geodesic $(c,c')$ of $X\times Y$ are its shifts $(c(s),c'(s+t))$. Hence $C$ meets each of the flat planes $c\times c'$ in a strip, and the width of this strip is the same for all of them, since the geodesic flow has a dense orbit. The manifolds are isometric if and only if the strips have width zero, and this is the case if and only if $C$ has no interior points.
+
+\paragraph{3. Ellipsoids from a first integral (Theorem~\ref{fi:main}).} Here $X$ is the generator of the geodesic flow. The Finsler metrics with a given geodesic flow are deformed by functions $u$ on the unit co-sphere bundle, and to first order the logarithm of the dual norm changes by $-Xu$, the derivative along the flow. So the first variation of $\Vc$ is the integral of a function $\Phi$ against $Xu$. At a critical point $\Phi$ is constant along the orbits, and if there is a dense orbit, then it is constant. But $\Phi$ is a quadratic form on each fibre, so the unit co-balls are ellipsoids.
+
+\part{The smooth structure}
+
+\section{The boundary map and the fronts}\label{sm:fronts}
+
+Let $M$, $N$ be closed and negatively curved of dimension $n\ge4$, and $\theta:\pi_1(M)\to\pi_1(N)$ an isomorphism. We write $\Gamma$ for $\pi_1(M)$. It acts on the universal covers $X$ of $M$ and, by $\theta$, $Y$ of $N$. Let $\bd X$, $\bd Y$ be the boundaries at infinity. For $v\in SX$ let $v_+\in\bd X$ be the end point of the geodesic ray with the initial vector $v$. For each $x\in X$ the map $S_xX\to\bd X$, $v\mapsto v_+$ is a homeomorphism.
+
+Let $f:M\to N$ be a continuous map that induces $\theta$, and $\ft:X\to Y$ a lift that commutes with the actions of $\Gamma$. It is a quasi-isometry and extends to a homeomorphism $\bd\ft:\bd X\to\bd Y$. For $v\in S_xX$ let $\psi_\infty(v)\in S_{\ft(x)}Y$ be the vector with $\psi_\infty(v)_+=\bd\ft(v_+)$. Then $\psi_\infty$ is a homeomorphism from $S_xX$ to $S_{\ft(x)}Y$ for every $x$, it is continuous on $SX$, and it commutes with $\Gamma$. So it is a homeomorphism of sphere bundles $SM\to f^*SN$ over $M$.
+
+Now let $H:SM\to SN$ be as in Theorem~\ref{sm:main}, and let $\Ht:SX\to SY$ be a lift that commutes with $\Gamma$. The leaves of the lifted foliation of $SX$ are the sets $W_X(\xi)=\{v:v_+=\xi\}$, $\xi\in\bd X$. The preimage in $SY$ of a leaf of $\Wc_N$ is a union of countably many sets $W_Y(\eta)$. So the continuous map $W_X(\xi)\to\bd Y$, $v\mapsto\Ht(v)_+$, has values in a countable set. Since $W_X(\xi)$ is connected, this map is constant. The same is true for the inverse of $\Ht$. So there is a homeomorphism $\eta:\bd X\to\bd Y$ with $\Ht(W_X(\xi))=W_Y(\eta(\xi))$. It commutes with $\Gamma$. For $\gamma\in\Gamma\setminus1$ with attracting fixed point $\gamma^+$ and repelling fixed point $\gamma^-$ in $\bd X$ we have $\gamma^k\xi\to\gamma^+$ for all $\xi\ne\gamma^-$. Hence $\gamma^k\eta(\xi)\to\eta(\gamma^+)$ for all these $\xi$, so $\eta(\gamma^+)$ is the attracting fixed point of $\gamma$ in $\bd Y$, and so is $\bd\ft(\gamma^+)$. These points are dense, and therefore
+\begin{equation}\label{sm:ends}
+      \eta=\bd\ft,\qquad \Ht(v)_+=\bd\ft(v_+)\quad\text{for all }v\in SX.
+\end{equation}
+
+For $v\in S_xX$ and $s\ge0$ let $p_s(v)=\pi(\phi_s\Ht(v))\in Y$, where $\pi:SY\to Y$ is the projection. We call the set of these points for $v\in S_xX$ a front. If $p_s(v)\ne\ft(x)$, let $\psi_s(v)\in S_{\ft(x)}Y$ be the initial vector of the geodesic from $\ft(x)$ to $p_s(v)$.
+
+\begin{lemma}\label{sm:front}
+There is $s_0$ such that for all $s\ge s_0$ the map $\psi_s$ is defined on $SX$, commutes with $\Gamma$, and is a $C^1$ diffeomorphism from $S_xX$ to $S_{\ft(x)}Y$ for every $x\in X$. Its derivative along the spheres is continuous on $SX$. For $s\to\infty$ the maps $\psi_s$ converge to $\psi_\infty$ uniformly on $SX$.
+\end{lemma}
+\begin{proof}
+The function $v\mapsto d(\pi\Ht(v),\ft(x))$, $v\in S_xX$, is continuous on $SX$ and invariant under $\Gamma$, so it is bounded by a number $R$. So $p_s(v)\ne\ft(x)$ for $s>R$. The ray $s\mapsto p_s(v)$ starts at a distance of at most $R$ from $\ft(x)$ and ends at $\bd\ft(v_+)$ by (\ref{sm:ends}). So the directions $\psi_s(v)$ converge to $\psi_\infty(v)$, uniformly in $v$. The maps commute with $\Gamma$, and $H$ is of class $C^1$, so $\psi_s$ is of class $C^1$ on the spheres with a continuous derivative. It remains to show that the derivative on the spheres is injective for large $s$. Then $\psi_s$ is a covering map from $S_xX$ to $S_{\ft(x)}Y$, and hence a diffeomorphism, since $n\ge3$.
+
+Let $V_v=T_v(S_xX)$ for $v\in S_xX$. The leaf $W_X(\xi)$ is mapped diffeomorphically to $X$ by the projection. So $V_v\cap T_vW_X(v_+)=0$. $\Ht$ is a $C^1$ diffeomorphism that maps $W_X(v_+)$ to $W_Y(\bd\ft(v_+))$, hence
+\begin{equation}\label{sm:transverse}
+       d\Ht(V_v)\cap T_wW_Y(w_+)=0,\qquad w=\Ht(v).
+\end{equation}
+We have $T_wSY=E^u_w\oplus T_wW_Y(w_+)$ with the strong unstable space $E^u_w$. By (\ref{sm:transverse}) and compactness there is $c>0$ such that for all $v$ and all unit vectors $\zeta\in V_v$ the component $\zeta^u$ of $d\Ht(\zeta)$ in $E^u_w$ satisfies $|\zeta^u|\ge c$. The other component lies in the tangent space of the weak stable leaf, so its images under $d\phi_s$, $s\ge0$, are bounded by a number $C$ that does not depend on $v$, $\zeta$ and $s$. Let $-a^2$ with $a>0$ be an upper bound for the curvature of $N$, and $\nu=\phi_s(w)$. Then
+\[
+       dp_s(\zeta)=J+b,\qquad J=d\pi(d\phi_s\zeta^u)\perp\nu,\quad|J|\ge c'e^{as},\quad|b|\le C,
+\]
+with a constant $c'>0$, because $J$ is the value at time $s$ of an unstable Jacobi field. Let $\rho$ be the unit vector at $p_s(v)$ that is tangent to the geodesic from $\ft(x)$ to $p_s(v)$, and $\beta$ the angle of $\rho$ and $\nu$. In the triangle with the corners $\ft(x)$, $\pi(w)$ and $p_s(v)$ the side opposite to $\beta$ has at most the length $R$, and the side from $\pi(w)$ to $p_s(v)$ has the length $s$. For $s>R$ the side opposite to $\beta$ is not the longest one, so the angle that corresponds to $\beta$ in the comparison triangle in the plane of curvature $-a^2$ is acute. It is at least $\beta$, and by the law of sines we get $\sin\beta\le C'e^{-as}$.
+
+Suppose that $d\psi_s(\zeta)=0$. Then $dp_s(\zeta)=\lambda\rho$ with $\lambda\in\R$. The component of $\lambda\rho$ orthogonal to $\nu$ has the length $|\lambda|\sin\beta\le(|J|+C)C'e^{-as}$, and the component of $J+b$ orthogonal to $\nu$ has at least the length $|J|-C$. So $|J|-C\le(|J|+C)C'e^{-as}$. Since $|J|\ge c'e^{as}$, this is false for all $s\ge s_0$, where $s_0$ does not depend on $v$ and $\zeta$.
+\end{proof}
+
+\section{Smoothing theory}\label{sm:smoothing}
+
+\paragraph{The class of a homeomorphism.} We recall a part of the theory of Kirby and Siebenmann \cite{KS}. Let $G:Q\to Q'$ be a homeomorphism between closed Riemannian manifolds of dimension $m\ge5$ with nonpositive sectional curvature, and let $\Gt:\tilde Q\to\tilde Q'$ be a lift to the universal covers. The tangent microbundle of $Q$ is the germ of the bundle $\tilde Q\times_{\pi_1(Q)}\tilde Q\to Q$, $(z,z')\mapsto z$, at the diagonal. The smooth structure of $Q$ gives a reduction to a vector bundle: $w\in T_z\tilde Q$ corresponds to $(z,\exp_zw)$. The smooth structure that $G$ pulls back from $Q'$ gives the reduction to the vector bundle $G^*TQ'$, where $u\in T_{\Gt(z)}\tilde Q'$ corresponds to $(z,\Gt^{-1}(\exp_{\Gt(z)}u))$. They differ by the map
+\begin{equation}\label{sm:D}
+      D:TQ\to G^*TQ',\qquad D_z(w)=\exp_{\Gt(z)}^{-1}\big(\Gt(\exp_zw)\big),
+\end{equation}
+that is, by homeomorphisms $D_z:T_z\tilde Q\to T_{\Gt(z)}\tilde Q'$ with $D_z(0)=0$ which are continuous in $z$ and commute with the fundamental group. The triple $(TQ,G^*TQ',D)$ defines a class
+\[
+      \sigma(G)\in[Q,\TO].
+\]
+More generally, every triple of two vector bundles over a space and a fibrewise homeomorphism between them that fixes the zero section defines such a class, compatible with pull-backs. It does not change if we replace one of the vector bundles by an isomorphic one, or if we change the fibrewise homeomorphism by an isotopy through fibrewise homeomorphisms, or germs of them at the zero section, that fix the zero section. It is zero if the fibrewise homeomorphism is isotopic in this sense to an isomorphism of vector bundles. Since $m\ge5$, the class $\sigma(G)$ determines the smooth structure that $G$ pulls back from $Q'$ to the topological manifold $Q$ up to concordance, and every element of $[Q,\TO]$ comes from a smooth structure \cite[Essay~IV, Theorem~10.1 and p.~194]{KS}, see also \cite[Theorem~2.14]{Ka}. In particular, if $G_i:Q\to Q_i$, $i=1,2$, are homeomorphisms with $\sigma(G_1)=\sigma(G_2)$, then there is a diffeomorphism $F:Q_1\to Q_2$ such that $F\circ G_1$ is homotopic to $G_2$. The curvature of $Q$ and $Q'$ is used only for the formula (\ref{sm:D}) on the whole tangent spaces. The definition of $\sigma(G)$ by the two reductions and these statements are valid for all closed smooth manifolds $Q$, $Q'$ of dimension $m\ge5$.
+
+$\TO$ is a connected H-space with $\pi_4(\TO)=0$ and $\pi_i(\TO)=\Theta_i$ for $i\ge5$. Let $c:Q\to S^m$ be the map that collapses the complement of an open ball to a point. For $\Sigma\in\Theta_m$ the homeomorphism $Q\to Q\#\Sigma$ that is the identity outside of this ball has the class $c^*\Sigma$, see \cite[Section~2]{Ka}.
+
+\paragraph{The homeomorphism.} Let $E$ be a point if $n\ge5$, and let $E=S^1=\R/\Z$ if $n=4$. The product metrics on $M\times E$ and $N\times E$ have nonpositive curvature and the dimension is at least five. By Farrell and Jones \cite{FJ1,FJ3} there is a homeomorphism $G:M\times E\to N\times E$ that induces $\theta$, respectively $\theta\times\mathrm{id}$. Let $k=\dim E\in\{0,1\}$. The \emph{cone} over a homeomorphism $\psi:SM\to f^*SN$ that maps each fibre $S_xM$ to the fibre $S_{f(x)}N$ over the same point $x$ is the map $P:TM\to f^*TN$ with $P_x(rv)=r\psi(v)$ for $r\ge0$, $v\in S_xM$.
+
+\begin{lemma}\label{sm:cone}
+$\sigma(G)\in[M\times E,\TO]$ is the class of the triple $(TM\oplus\R^k,\ f^*TN\oplus\R^k,\ P_\infty\oplus\mathrm{id})$, where $P_\infty$ is the cone over $\psi_\infty$.
+\end{lemma}
+\begin{proof}
+\emph{A homeomorphism close to $\ft$.} Let $v\in S_xX$. The map $r\mapsto\ft(\exp_x(rv))$, $r\ge0$, is a quasi-geodesic ray with the end $\bd\ft(v_+)$. So its points have a bounded distance from the geodesic ray $r\mapsto\exp_{\ft(x)}(r\psi_\infty(v))$. Let $r_0(rv)$ be the parameter of the nearest point on this ray, $r_1(rv)=\max_{0\le r'\le r}r_0(r'v)$ and $\varrho(rv)=r_1(rv)+\frac r{1+r}$. We have $r_0(0)=0$, and $r_1-r_0$ is bounded: if $r'<r$ and $r_0(r'v)>r_0(rv)$, then there is $r''>r$ with $r_0(r''v)=r_0(r'v)$, hence $r''-r'$ is bounded, and so is $r_0(r'v)-r_0(rv)$. All bounds are uniform in $x$ and $v$ by the action of $\Gamma$. So $Q_x(rv)=\varrho(rv)\psi_\infty(v)$ defines homeomorphisms $Q_x:T_xX\to T_{\ft(x)}Y$ that are continuous in $x$, commute with $\Gamma$ and fix $0$, and the distance of $\exp_{\ft(x)}Q_x(w)$ and $\ft(\exp_xw)$ is bounded. With the functions $(1-\tau)\varrho(rv)+\tau r$ we get an isotopy from $Q$ to $P_\infty$.
+
+\emph{Comparison with $\Gt$.} Let $\tilde E$ be the universal cover of $E$, $z=(x,t)\in X\times\tilde E$, $b=(\ft(x),t)$ and $a=\Gt(z)$. The distance of $\Gt$ and $\ft\times\mathrm{id}$ is bounded, since both maps commute with the action of the fundamental group. The map $\exp_b^{-1}$ does not increase distances, because the curvature is nonpositive. So the homeomorphisms
+\[
+    A_z=\exp_b^{-1}\circ\Gt\circ\exp_z,\qquad B_z=Q_x\oplus\mathrm{id}:\qquad T_z(X\times\tilde E)\to T_b(Y\times\tilde E)
+\]
+satisfy $|A_z-B_z|\le C$ with a constant $C$. Let $h_z=A_zB_z^{-1}$, a homeomorphism of $T_b(Y\times\tilde E)$ with $|h_z(u)-u|\le C$ for all $u$. For $\tau\in(0,1]$ let $h_z^\tau(u)=\tau h_z(u/\tau)$. Then $|h^\tau_z(u)-u|\le\tau C$, so $h_z^\tau$ converges uniformly to the identity for $\tau\to0$. Hence the maps $h_z^\tau B_z-h_z^\tau B_z(0)$, $1\ge\tau\ge0$, are an isotopy from $A_z-A_z(0)$ to $B_z$ that fixes $0$.
+
+\emph{The base point.} Let $c(s)$, $0\le s\le1$, be the geodesic from $b$ to $a$. We identify the tangent spaces at the points $c(s)$ by parallel transport along $c$. The maps $w\mapsto\exp_{c(s)}^{-1}(\Gt(\exp_zw))-\exp_{c(s)}^{-1}(a)$ are an isotopy from $A_z-A_z(0)$ to $D_z$. The parallel transport from $b$ to $a$ is an isomorphism of the vector bundles $f^*TN\oplus\R^k$ and $G^*T(N\times E)$ over $M\times E$. All constructions are continuous in $z$ and commute with the fundamental group. So the triple $(TM\oplus\R^k,G^*T(N\times E),D)$ has the same class as the triple with $Q\oplus\mathrm{id}$, and as the triple with $P_\infty\oplus\mathrm{id}$.
+\end{proof}
+
+\begin{lemma}\label{sm:vertex}
+Let $P$ be the cone over a map $\psi$ which is a $C^1$ diffeomorphism $S_xM\to S_{f(x)}N$ for each $x$, with derivatives that are continuous on $SM$. Let $B$ be a compact space, $q:B\to M$ continuous and $V:B\to SM$ continuous with $V(b)\in S_{q(b)}M$. Then the pull-back of $P$ to a map $q^*TM\to q^*f^*TN$ is isotopic to an isomorphism of vector bundles.
+\end{lemma}
+\begin{proof}
+For $x\in M$ the map $P_x$ is of class $C^1$ on $T_xM\setminus0$, and its derivative at $v\in S_xM$ is invertible: it maps $v$ to $\psi(v)$ and $T_v(S_xM)$ isomorphically to $T_{\psi(v)}(S_{f(x)}N)$, which is orthogonal to $\psi(v)$. For $b\in B$, $x=q(b)$ and $\tau\in[0,1]$ let
+\[
+      P^\tau_b(w)=P_x(w+\tau V(b))-P_x(\tau V(b)),\qquad w\in T_xM .
+\]
+These are homeomorphisms $T_xM\to T_{f(x)}N$ that fix $0$. They are continuous in $b$ and $\tau$, and $P^0_b=P_x$. For $r\in(0,1]$ let $Q^r_b(w)=\frac1rP^1_b(rw)$. Then $Q^1_b=P^1_b$, and for $r\to0$ the maps $Q_b^r$ converge to the linear map $dP_x(V(b))$, uniformly on compact sets and uniformly in $b$, because $P_x$ is of class $C^1$ near $V(b)$ with derivatives that are continuous in all variables. The linear maps $dP_x(V(b))$ are invertible and continuous in $b$. Since the derivatives converge too, the inverse maps are continuous in $r\in[0,1]$ as well, near the zero section. So this is an isotopy of germs.
+\end{proof}
+
+\section{Proof of Theorem \ref{sm:main}}
+
+Let $H$ be as in Theorem~\ref{sm:main}, $f$ as in Section~\ref{sm:fronts} and $G:M\times E\to N\times E$ as in Section~\ref{sm:smoothing}, and let $\sigma=\sigma(G)\in[M\times E,\TO]$. By Lemma~\ref{sm:front} the maps $\psi_s$, $s_0\le s\le\infty$, are a continuous family of fibrewise homeomorphisms $SM\to f^*SN$, and so the cones over $\psi_\infty$ and over $\psi=\psi_{s_0}$ are isotopic. With Lemma~\ref{sm:cone} we get that $\sigma$ is the class of the triple $(TM\oplus\R^k,f^*TN\oplus\R^k,P\oplus\mathrm{id})$, where $P$ is the cone over the fibrewise $C^1$ diffeomorphism $\psi$. This triple is the pull-back of $(TM,f^*TN,P)$ by the projection $M\times E\to M$, with $\R^k$ and the identity added.
+
+\emph{The case $n\ge5$, $\chi(M)=0$.} There is a continuous unit vector field $V$ on $M$. We apply Lemma~\ref{sm:vertex} to $B=M$, the identity as $q$, and $V$. So $\sigma=0$, and there is a diffeomorphism $F:M\to N$ that is homotopic to $G$. It induces $\theta$.
+
+\emph{The general case.} Let $p:SM\to M$ be the projection. We apply Lemma~\ref{sm:vertex} to $B=SM$, $q=p$ and $V(v)=v$, and get that $(p\times\mathrm{id})^*\sigma=0\in[SM\times E,\TO]$. Let $DM$ be the unit disc bundle of $TM$. We regard $\sigma$ as a map $DM\times E\to\TO$, since $DM$ contracts to $M$. Its restriction to $SM\times E$ is homotopic to a constant map. So up to homotopy $\sigma$ extends to the space that we get from $DM\times E$ by attaching the cone over $SM\times E$, and this space is homotopy equivalent to the quotient $\mathrm{Th}_E=(DM\times E)/(SM\times E)$. Hence $\sigma=\tau\circ z$ with a map $\tau:\mathrm{Th}_E\to\TO$ and the map $z:M\times E\to DM\times E\to\mathrm{Th}_E$ that is given by the zero section.
+
+\emph{The case $n=4$.} $\mathrm{Th}_E$ has a cell decomposition with a base point and with cells of dimension at least four. Since $M\times S^1$ has dimension five, $z$ is homotopic to a map into the union of the base point and the cells of dimension four and five. On this space every map to $\TO$ is homotopic to a constant map, because $\pi_4(\TO)=\pi_5(\TO)=0$. So $\sigma=0$, and there is a diffeomorphism $F:M\times S^1\to N\times S^1$ that is homotopic to $G$.
+
+\emph{The end of the proof for $n\ge5$.} Now $E$ is a point, and $\mathrm{Th}=\mathrm{Th}_E$ is the Thom space of $TM$. $M$ has a handle decomposition with one handle of index zero, so up to homotopy it has a cell decomposition with one cell of dimension zero. So $\mathrm{Th}$ has a cell decomposition with a base point, one cell of dimension $n$ for the cell of dimension zero, and all other cells of dimension greater than $n$. The union of the first two cells is $S^n$, the compactification of one fibre $T_xM$. Since $M$ has dimension $n$, $z$ is homotopic to a map $i\circ d$ with $d:M\to S^n$ and the inclusion $i:S^n\to\mathrm{Th}$. Let $M$ be oriented. The Thom class of $TM$ restricts to the generator of $H^n(S^n;\Z)$, and its pull-back by $z$ is the Euler class. So $d$ has the degree $\chi(M)$. If $M$ is not orientable, then with coefficients $\Z/2$ we get that the degree of $d$ modulo two is $\chi(M)$ modulo two. By the theorem of Hopf the degree, respectively the degree modulo two, determines the homotopy class of $d$. So in both cases $d$ is homotopic to $m\circ c$, where $c:M\to S^n$ is the collapse map and $m:S^n\to S^n$ has the degree $\chi(M)$. Let $A\in\pi_n(\TO)=\Theta_n$ be the class of $\tau\circ i$. Then
+\[
+     \sigma=\tau\circ i\circ m\circ c=c^*(\chi(M)A).
+\]
+Put $\Sigma=\chi(M)A$. Then $\sigma$ is also the class of the homeomorphism $M\to M\#\Sigma$. So there is a diffeomorphism $F:M\#\Sigma\to N$ that induces $\theta$. If $M$ is not orientable and $\chi(M)$ is even, then $d$ has the degree zero modulo two, so $d$ is homotopic to a constant map. Then $\sigma=0$, and there is a diffeomorphism $M\to N$ that induces $\theta$. \qed
+
+\begin{remark}\label{sm:nonor}
+If $M$ is not orientable, then $2A=0$. Indeed, we can move the fibre $T_xM$ along a loop that reverses the orientation. So $i$ is homotopic to its composition with a reflection of $S^n$, and $A=-A$. Hence $2\Sigma=0$.
+\end{remark}
+
+\begin{remark}\label{sm:four}
+For $n=4$ there is also a short argument with cohomology. Since $\pi_i(\TO)=0$ for $i\le6$, $i\ne3$, and $\pi_3(\TO)=\Z/2$, the class of the triple $(TM,f^*TN,P)$ is an element of $H^3(M;\Z/2)$, and $\sigma$ is its pull-back to $M\times S^1$. By Lemma~\ref{sm:vertex} its pull-back to $SM$ is zero. But $p^*:H^3(M;\Z/2)\to H^3(SM;\Z/2)$ is injective by the Gysin sequence. So the class is zero, and $\sigma=0$.
+\end{remark}
+
+\section{Proof of the corollaries}\label{sm:cor}
+
+\begin{proof}[Proof of Corollary \ref{sm:flows}]
+(a) Let $H$ be a $C^1$ orbit equivalence. We use the notation of Section~\ref{sm:fronts}. The distance of $\pi\Ht(v)$ and $\ft(x)$, $v\in S_xX$, is bounded by a number $R$. So the geodesic in $Y$ that contains the vectors $\Ht(\phi_tv)$, $t\in\R$, is at a bounded distance from the image of the geodesic of $v$ under $\ft$, with the same direction. Hence $\Ht(v)_+=\bd\ft(v_+)$, and $\Ht$ maps $W_X(\xi)$ onto $W_Y(\bd\ft(\xi))$. So Theorem~\ref{sm:main} applies.
+
+(b) If the marked length spectra are equal, then there is a homeomorphism $H:SM\to SN$ that induces $\theta$ with $H\phi_t=\phi_tH$ for all $t$, by Hamenst\"adt \cite{Ha1}. By D'Ambrosio \cite[Theorem~1.2]{DA} $H$ is a $C^1$ diffeomorphism. See also \cite[Theorem~1.1]{WP} and \cite{GoelS}. Now (a) applies.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{sm:exotic}]
+We choose any metrics of negative curvature on $M$ and $N$. The geodesic flows are orbit equivalent by Gromov \cite{Gr}. If there were a $C^1$ orbit equivalence with a $C^1$ inverse or an isomorphism $\theta$ for which the marked length spectra are equal, then by Corollary~\ref{sm:flows} $N$ would be diffeomorphic to $M\#\Sigma$ with a homotopy sphere $\Sigma$ whose class is divisible by $\chi(M)$.
+
+(a) By \cite{On,FJO} there are for every $n\ge6$ a closed real hyperbolic manifold $M$ of dimension $n$ and a closed manifold $N$ with a metric of negative curvature that is homeomorphic and not piecewise linearly homeomorphic to $M$. Since $M\#\Sigma$ is piecewise linearly homeomorphic to $M$ for every $\Sigma$, the assumption of the corollary holds.
+
+(b) \emph{A hyperbolic manifold whose Euler characteristic is divisible by $|\Theta_n|$.} Let $q=x_1^2+\dots+x_n^2-\sqrt2\,x_{n+1}^2$, and let $\Lambda$ be the group of the matrices with entries in $\Z[\sqrt2]$ that preserve $q$ and each of the two sheets of $\{q=-1\}$. It is a discrete cocompact group of isometries of the hyperbolic space $\mathbb H^n$. Let $\Lambda_1$ be a normal torsion free subgroup of finite index in $\Lambda$ that preserves the orientation. For a prime $p$ and $k\ge1$ let $\Lambda_1(p^k)$ be the group of all matrices in $\Lambda_1$ that are congruent to the identity modulo $p^k$. It has finite index in $\Lambda_1$, so it is infinite. The quotient $\Lambda_1(p^k)/\Lambda_1(p^{k+1})$ is a finite abelian $p$-group, and $\bigcap_k\Lambda_1(p^k)=1$. Hence $\Lambda_1(p^k)\ne\Lambda_1(p^{k+1})$ for infinitely many $k$, and the index of $\Lambda_1(p^k)$ in $\Lambda_1$ is divisible by any given power of $p$ if $k$ is large. So for large $k$ the order of $\Theta_n$ divides the index in $\Lambda_1$ of the group
+\[
+    \Lambda_2=\bigcap_{p\,\mid\,|\Theta_n|}\Lambda_1(p^k).
+\]
+The Euler characteristic is multiplicative under finite covers, so $|\Theta_n|$ divides the Euler characteristic of $M_1=\mathbb H^n/\Lambda_2$ and of all finite covers of $M_1$. By Farrell and Jones \cite{FJ2}, see \cite[Theorem~3.21]{Ka}, $M_1$ has a finite cover $M$ such that for each $\Sigma\ne S^n$ in $\Theta_n$ the manifold $M\#\Sigma$ has a metric of negative curvature and is not diffeomorphic to $M$. (In \cite[Theorem~3.21]{Ka} the spheres are listed up to orientation. The conditions on the cover are that it is stably parallelizable and that its injectivity radius is large, and they are the same for $\Sigma$ and $-\Sigma$. Compare \cite[Proposition~3.5 and Remark~3.6]{BT}.) Since $\chi(M)\Theta_n=0$, the pair $M$, $N=M\#\Sigma$ satisfies the assumption of the corollary.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{sm:out}]
+We apply Corollary~\ref{sm:flows}(b) with $N=M$ and get a diffeomorphism $F:M\#\Sigma\to M$ that induces $\theta$, where the class of $\Sigma$ is divisible by $\chi(M)$. If $\chi(M)\Theta_n=0$, then $\Sigma=S^n$ and $M\#\Sigma=M$. In general there is a piecewise linear homeomorphism $M\to M\#\Sigma$ that is the identity outside of a ball.
+\end{proof}
+
+\subsection*{The example of Farrell and Jones} Let $\Sigma\in\Theta_n$ with $2\Sigma\ne0$, for example $n=7$, where $\Theta_7=\Z/28$, or $n=10$, where $\Theta_{10}=\Z/6$. Let $M_0$ be an oriented closed real hyperbolic manifold that is stably parallelizable and has an isometry $\rho$ that reverses the orientation, such that $M=M_0\#\Sigma$ has a metric of negative curvature. The isometry $\rho$ has finite order. The automorphism $\rho_*$ of $\pi_1(M)=\pi_1(M_0)$ is not induced by a diffeomorphism of $M$ \cite{FJout}, see also \cite[Theorem~1.1 and Section~1.3]{BT}. Suppose that also $\chi(M_0)\Theta_n=0$, for example that $n$ is odd. Then by Corollary~\ref{sm:out} the automorphism $\rho_*$ does not preserve the marked length spectrum of any negatively curved metric on $M$, although it has finite order in the group of outer automorphisms and preserves the spectrum of the hyperbolic metric on $M_0$. We show that such $M_0$ exist for all these $n$, and we recall the argument for $\rho_*$.
+
+\paragraph{Proof of the statements in the example.} Let $\Sigma\in\Theta_n$ with $2\Sigma\ne0$. The group $\Lambda$ in the proof of Corollary~\ref{sm:exotic} contains the reflection $x_1\mapsto-x_1$, and $\Lambda_2$ is a normal subgroup of $\Lambda$. So $\mathbb H^n/\Lambda_2$ has an isometry that reverses the orientation, and the order of $\Theta_n$ divides its Euler characteristic. Both remain true for finite covers that are given by characteristic subgroups of finite index, since then the isometry has a lift. By Sullivan \cite{Su} a finite cover is stably parallelizable, and this is inherited by its covers. Every subgroup of finite index in the finitely generated group $\Lambda_2$ contains a characteristic subgroup of finite index, and $\Lambda_2$ is residually finite. So there is a cover of this kind that is stably parallelizable and has an injectivity radius as large as we like. If the injectivity radius of $M_0$ is large enough, then $M_0\#\Sigma$ has a metric of negative curvature by \cite{FJ2}, see \cite[Theorem~3.24]{Ka}. So we get $M_0$ as in the example with $\chi(M_0)\Theta_n=0$. The following argument is the one of \cite{FJout} in the language of Section~\ref{sm:smoothing}. Let $h:M=M_0\#\Sigma\to M_0$ be the homeomorphism that is the identity outside of a ball. Its inverse has the class $c^*\Sigma\in[M_0,\TO]$. Suppose that a diffeomorphism $F$ of $M$ induces $\rho_*$. Then $hF$ and $\rho h$ are homotopic homeomorphisms $M\to M_0$. Homotopic homeomorphisms between closed negatively curved manifolds of dimension at least five are concordant \cite{FJ3}. So the inverses of $hF$ and of $\rho h$ have the same class. For $hF$ this is $c^*\Sigma$, since $F$ is a diffeomorphism. For $\rho h$ it is $(\rho^{-1})^*c^*\Sigma=-c^*\Sigma$, since $\rho$ is a diffeomorphism of $M_0$ that reverses the orientation. So $c^*(2\Sigma)=0$. But $c^*:\Theta_n\to[M_0,\TO]$ is injective, because $M_0$ is stably parallelizable \cite[Theorem~3.17]{Ka}. This contradicts $2\Sigma\ne0$. So $\rho_*$ is not induced by a diffeomorphism of $M$. Since $\chi(M)=\chi(M_0)$, Corollary~\ref{sm:out} applies.
+
+\section{Remarks on Part 1}\label{sm:remarks}
+
+(a) Let $n\ge5$. The class $A\in\Theta_n$ in the proof of Theorem~\ref{sm:main} has a geometric meaning, if we take the map $\tau$ that is given by the isotopy in Lemma~\ref{sm:vertex}. On one fibre the map $\tau\circ i$ is given by the cone over $\psi:S_xM\to S_{f(x)}N$ and its linearizations at the points $v\ne0$. Let $\Sigma_\psi$ be the homotopy sphere that we get if we glue the unit discs in $T_xM$ and $T_{f(x)}N$ along the diffeomorphism $\psi$ of their boundaries. With a suitable orientation of $\Sigma_\psi$ its class is $A$, and $N$ is diffeomorphic to $M\#\chi(M)\Sigma_\psi$. If $\psi:S_xM\to S_{f(x)}N$ extends to a diffeomorphism of the discs for one $x$, then $M$ and $N$ are diffeomorphic. We do not know whether this is always true if the marked length spectra are equal, see Question~\ref{q:even}.
+
+(b) The proof uses only that $H$ is a homeomorphism that maps leaves to leaves and is $C^1$ along the unit spheres $S_xM$, with derivatives that are continuous on $SM$, and that (\ref{sm:transverse}) holds with an injective map $dH|_{V_v}$. The regularity cannot be omitted, by Corollary~\ref{sm:exotic}. If the curvatures of $M$ and $N$ are, after scaling, strictly between $-4$ and $-1$, then $\bd X$ and $\bd Y$ have natural structures of $C^1$ manifolds for which the maps $S_xX\to\bd X$ and $S_yY\to\bd Y$ are $C^1$ diffeomorphisms, by Hirsch and Pugh \cite{HP}. If the boundary map $\bd\ft:\bd X\to\bd Y$ is a $C^1$ diffeomorphism for these structures, then $\psi_\infty$ has the properties in Lemma~\ref{sm:vertex}, and the conclusion of Theorem~\ref{sm:main} holds. So the action of $\Gamma$ on the $C^1$ manifold $\bd X$ determines the smooth structure of $M$ in the same sense.
+
+(c) Let $H$ be a $C^1$ orbit equivalence as in Corollary~\ref{sm:flows}(a), and let $\alpha_M$, $\alpha_N$ be the contact forms of the unit tangent bundles. If the curvature of $M$ is, after scaling, strictly between $-4$ and $-1$, then the Anosov splitting of $M$ is of class $C^1$. The form $H^*\alpha_N$ is only continuous, so closed and exact forms are meant in the sense of distributions. The form $d\alpha_N$ is closed and vanishes on the direction of the geodesic flow of $N$. So the continuous two-form $H^*d\alpha_N=d(H^*\alpha_N)$ is invariant under the geodesic flow of $M$, and by a theorem of Hamenst\"adt \cite{Ha95}, see also \cite[Theorem~5.1]{Pa}, it is equal to $\kappa\,d\alpha_M$ with a constant $\kappa$. So $H^*\alpha_N-\kappa\alpha_M$ is closed, and the length of the closed geodesic of $\theta(\gamma)$ is $\kappa$ times the length of the one of $\gamma$ plus $\omega(\gamma)$ with a homomorphism $\omega:\pi_1(M)\to\R$. Since $\gamma$ and $\gamma^{-1}$ have the same length, $\omega=0$, and the marked length spectra are proportional. In particular $\kappa>0$. So in this case (a) and (b) in Corollary~\ref{sm:flows} are equivalent up to scaling. We do not know this for all negatively curved $M$, see Question~\ref{q:orbit}.
+
+(d) In the proof of Lemma~\ref{sm:cone} we do not extend $\Gt$ to a boundary at infinity. For $n=4$ this would not be possible with the visual boundary of $X\times\R$, because quasi-isometries of $X\times\R$ need not extend to it.
+
+\part{The convex core of a pair}
+
+\section{The structure of the convex core}\label{co:structure}
+
+In this part $M$ and $N$ are closed Riemannian manifolds of negative sectional curvature with an isomorphism of their fundamental groups, $X$ and $Y$ are their universal covers, and $\Gamma$ is the group that acts on both. The functions $\ell_M,\ell_N$ on $\Gamma\setminus1$ are the marked length spectra, as in Section~\ref{sec:intro}. The boundary at infinity of $\Gamma$ is a sphere of dimension $\dim M-1$ and also of dimension $\dim N-1$. So $M$ and $N$ have the same dimension $n\ge2$. Theorem~\ref{co:iff} is proved in Section~\ref{co:proofs}.
+
+From now on, except in the proofs of Theorem~\ref{co:iff} and Corollary~\ref{co:equivalent}, let $\ell_M=\ell_N$. Then there is a homeomorphism $\Psi:SX\to SY$ of the unit tangent bundles that is equivariant under $\Gamma$ and commutes with the geodesic flows $\phi_t$. Wu and Peng \cite[Theorem~1.1]{WP} and Goel \cite{GoelS} proved that $\Psi$ is a smooth diffeomorphism. It is unique up to the composition with $\phi_c$, $c\in\R$, and we choose it such that $\Psi(-v)=-\Psi(v)$, see Section~\ref{co:conj}. Let $\pi$ be the projection to the base point and $c_v(s)=\pi\phi_s(v)$. For $v\in SX$ and $t\in\R$ let
+\[
+   \ell_v^t(s)=\big(c_v(s),c_{\Psi v}(s+t)\big),\quad s\in\R,\qquad\qquad H_t(v)=\ell_v^t(0)=\big(\pi v,\pi\phi_t\Psi v\big) .
+\]
+The $\ell_v^t$ are geodesics of $X\times Y$ with the speed $\sqrt2$. For fixed $v$ they fill the flat plane $c_v\times c_{\Psi v}$. By equivariance $H_t$ and the sets below are compatible with the action of $\Gamma$.
+
+\paragraph{The function $D$.} We identify the boundaries at infinity of $X$ and $Y$ with $\partial\Gamma$. Let $b_\xi(x,x')=\lim_{z\to\xi}(d(x,z)-d(x',z))$ be the Busemann cocycle of $X$ for $\xi\in\partial\Gamma$, and $b'_\xi(y,y')$ the one of $Y$. For $v\in SX$ let $v_+,v_-\in\partial\Gamma$ be the forward and the backward end of $c_v$. They are also the ends of $c_{\Psi v}$. For $(x,y)\in X\times Y$ put
+\[
+      W_\xi(x,y)=b_\xi(x,\pi v)-b'_\xi(y,\pi\Psi v)\quad\text{for any $v$ with }v_+=\xi,\qquad D(x,y)=\max_{\xi\in\partial\Gamma}|W_\xi(x,y)| .
+\]
+The function $W_\xi(x,y)$ is the logarithm of the derivative at $\xi$ of one of the visual metrics of $x$ and $y$ with respect to the other one, and $D(x,y)$ is the distance of these two metrics that Biswas introduced in work on Moebius maps \cite{BiM}. That the maximum and the minimum of $W_\xi(x,y)$ over $\xi$ are opposite numbers is \cite[Lemma~2.6]{BiM}. Wu and Peng used $W_\xi$ in \cite[\S3]{WPB}, and the sum $W_\xi+W_\eta$ for two ends is in \cite[(4)]{WPB}. That $D$ is convex in each variable is easy to see, because $D(x,y)$ is also the maximum of $b'_{v_+}(y,\pi\Psi v)$ over $v\in S_xX$, by Lemma~\ref{co:dlemma}(a) and (b), and this was used in \cite[\S3]{WPB}. Proposition~\ref{co:convex}, the formula (\ref{co:width}) and the criterion with the convexity of $D$ in both variables together are new as far as we know. We will see that $W_\xi$ does not depend on the choice of $v$. $D$ is continuous and invariant under $\Gamma$.
+
+\begin{theorem}\label{co:core}
+Let $M,N$ be closed manifolds of negative curvature with equal marked length spectra. There is a number $k\ge0$ such that the following holds.
+
+{\rm(a)} $C=\{D\le k\}$ is a closed convex $\Gamma$-invariant set, $C/\Gamma$ is compact, and $C$ is contained in every nonempty closed convex $\Gamma$-invariant subset of $X\times Y$. It is the closed convex hull of $H_0(SX)$. Every $\Gamma$-invariant convex function on $X\times Y$ is constant on $C$.
+
+{\rm(b)} $\partial C=\{D=k\}=H_k(SX)$. So $\partial C$ is the union of the complete geodesics $\ell_v^k$, $v\in SX$, and $(-v,\phi_k\Psi v)$ is an outer normal of $C$ at $H_k(v)$. For every $v$ the intersection of $C$ with the flat plane $c_v\times c_{\Psi v}$ is the strip of all $\ell_v^t$, $|t|\le k$.
+
+{\rm(c)} $C$ has the constant width $\sqrt2\,k$: for every $v\in SX$ the inner normal $(v,-\phi_k\Psi v)$ at $H_k(v)$ meets $\partial C$ for $k>0$ again at $H_{-k}(\phi_kv)$, at the distance $\sqrt2\,k$, and with the opposite direction it is an inner normal at this point as well.
+
+{\rm(d)} For $x\in X$ the slice $K_x=\{y\in Y:(x,y)\in C\}$ is a compact convex set of diameter $2k$ with the boundary $\{\pi\phi_k\Psi v:v\in S_xX\}$, and for every $y\in\partial K_x$ there is $y'\in K_x$ with $d(y,y')=2k$. For all $(x,y)\in X\times Y$
+\begin{equation}\label{co:width}
+        D(x,y)=\max_{y'\in K_x}d(y,y')-k .
+\end{equation}
+So $D$ is a convex function of $y$ for fixed $x$. The same is true with $X$ and $Y$ exchanged.
+\end{theorem}
+
+Let $\mathcal S_v$ be the space of normal Jacobi fields along $c_v$. By the differential of $\Psi$ every $J\in\mathcal S_v$ gives a normal Jacobi field along $c_{\Psi v}$. We write $J_M$ and $J_N$ for these two fields of $J$. We call $t$ a \emph{focal time} of $v$ if there is $J\in\mathcal S_v$, $J\ne0$, with $J_M(0)=0=J_N(t)$, and a \emph{cofocal time} of $v$ if there is $J\neq0$ with $J_M'(0)=0=J_N'(t)$. If $\Psi$ is the restriction of the differential of an isometry to the unit vectors, then $0$ is the only focal and the only cofocal time. Focal times were used by D'Ambrosio \cite[\S5.2]{DA} and by Wu and Peng \cite[Proposition~6.2]{WP}. They showed that every $v$ has exactly $n-1$ focal times with multiplicity. In \cite{WP} it is proved for $n\ge3$ that there is an isometry that induces the marking if and only if the mean value of the largest focal time is not positive.
+
+\begin{theorem}\label{co:time}
+The number $k$ of Theorem~\ref{co:core} is the largest cofocal time of all $v\in SX$, and no focal time is larger than $k$. It is also the least number $k\ge0$ such that for all $v$ and all $J\in\mathcal S_v$ the function
+\[
+     s\mapsto|J_N(s+k)|^2-|J_M(s)|^2
+\]
+is nondecreasing on $\R$. In particular $|J_N(s+k)|\le|J_M(s)|\le|J_N(s-k)|$ for all $s$ if $J$ is bounded for $s\to\infty$.
+
+If $k$ is a cofocal time of $v$ with the field $J$, then the curvature terms $\langle R(J,\dot c)\dot c,J\rangle$ of $J_M$ at the time $0$ and of $J_N$ at the time $k$ are equal.
+\end{theorem}
+
+\begin{theorem}\label{co:rigid}
+For manifolds $M,N$ as in Theorem~\ref{co:core} the following are equivalent.
+\begin{itemize}
+\item[\rm(i)] There is an isometry from $M$ to $N$ that induces the marking.
+\item[\rm(ii)] $k=0$.
+\item[\rm(iii)] $C$ has no interior points.
+\item[\rm(iv)] The function $D$ is convex on $X\times Y$.
+\end{itemize}
+\end{theorem}
+
+By Theorem~\ref{co:core}(d) $D$ is always convex in each of the two variables. For $n\ge3$ the implication (ii)$\Rightarrow$(i) also follows from the criterion of \cite{WP}, since no focal time is larger than $k$. Our proof is different.
+
+\begin{theorem}\label{co:harmonic}
+Let $P$ be a closed Riemannian manifold with universal cover $\tilde P$, $\rho:\pi_1(P)\to\Gamma$ a homomorphism whose image is not cyclic, and $f:\tilde P\to X\times Y$ a $\rho$-equivariant harmonic map. Then $f(\tilde P)\subset C$.
+\end{theorem}
+
+\begin{corollary}\label{co:graph}
+Let $h:M\to N$ be the harmonic map that induces the marking, $\tilde h:X\to Y$ its lift and $G\subset X\times Y$ the graph of $\tilde h$. Then $G\subset C$, that is $\tilde h(x)\in K_x$ for all $x$, and $C$ is the closed convex hull of $G$. The map $h$ is an isometry if and only if $G$ is a convex set.
+\end{corollary}
+
+Our results do not decide for a given pair whether $k=0$. For all pairs for which the conjecture of Burns and Katok is known we have $k=0$. In Section~\ref{co:remarks} we explain two facts that restrict the possible proofs: in flat space there are cocompact convex sets with interior points, with constant width and with a boundary that is a union of complete geodesics, and there are many Finsler metrics with the same geodesic flow.
+
+\section{The conjugacy}\label{co:conj}
+
+If $\ell_M=\ell_N$, then there is an equivariant homeomorphism $\Psi$ that commutes with the flows, by Hamenst\"adt \cite{Ha1}, see also \cite[\S5.1]{DA}. Two such maps that induce the marking map the geodesic of $v$ to the same geodesic, so they differ by a shift that is invariant under the flow, hence by a constant shift. The map $v\mapsto-\Psi(-v)$ is also such a map, so $-\Psi(-v)=\phi_c\Psi(v)$, and if we replace $\Psi$ by $\phi_{c/2}\Psi$, then $\Psi(-v)=-\Psi(v)$. This determines $\Psi$. All proofs below work if $\Psi$ is only of class $C^1$ and preserves the contact forms, and then the functions $\tau$ and $D$ are of class $C^2$ where we call them smooth. This regularity of $\Psi$ was proved by D'Ambrosio too \cite[Theorem~1.2]{DA}.
+
+Let $\alpha(w)=\langle v,d\pi w\rangle$, $w\in T_vSX$, be the contact form. $\Psi$ is smooth, it maps the stable and the unstable bundles and the generators of the flows to each other, and $\ker\alpha$ is the sum of the stable and the unstable bundle. So $\Psi^*\alpha=\alpha$. We identify $\mathcal S_v$ with $\ker\alpha$ at $v$, so $J$ corresponds to the variation of $v$ with $J_M(0)=d\pi(J)$, and $J_M'(0)$ is the covariant derivative of the unit vector. For $J,L\in\mathcal S_v$ the symplectic form is
+\begin{equation}\label{co:omega}
+   \omega(J,L)=\langle J_M,L_M'\rangle-\langle J_M',L_M\rangle=\langle J_N,L_N'\rangle-\langle J_N',L_N\rangle ,
+\end{equation}
+at all times. For $t\in\R$ let $B_t$ be the quadratic form on $\mathcal S_v$ with
+\[
+      B_t(J)=\langle J_N(t),J_N'(t)\rangle-\langle J_M(0),J_M'(0)\rangle .
+\]
+
+\begin{lemma}\label{co:times}
+{\rm(a)} $B_t(J)$ is strictly increasing in $t$ for $J\ne0$. There is $T_0$ such that $B_t$ is positive definite for $t\ge T_0$ and all $v$. $B_t$ is degenerate if and only if $t$ is a focal or a cofocal time of $v$.
+
+{\rm(b)} The focal and the cofocal times of $-v$ are the negatives of those of $v$. Every $v$ has a cofocal time. So the largest cofocal time $T$ of all $v\in SX$ exists, and $T\ge0$.
+\end{lemma}
+\begin{proof}
+(a) $\frac d{dt}\langle J_N,J_N'\rangle=|J_N'|^2-\langle R(J_N,\dot c)\dot c,J_N\rangle>0$, because the curvature is negative and $J_N$ and $J_N'$ do not vanish at the same time. If $J$ is not stable, then $\langle J_N,J_N'\rangle(t)\to\infty$ for $t\to\infty$. If $J$ is stable, then $J_M$ and $J_N$ are both stable, $\langle J_N,J_N'\rangle(t)\to0$ and $\langle J_M(0),J_M'(0)\rangle<0$. So for every $J\ne0$ $B_t(J)>0$ for large $t$. By monotonicity and compactness of the bundle of all unit vectors $J$ over $SM$ there is one $T_0$ for all.
+
+Let $J$ be in the kernel of $B_t$, and $L\in\mathcal S_v$. The polar form of $B_t$ gives $\langle J_N,L_N'\rangle+\langle J_N',L_N\rangle=\langle J_M,L_M'\rangle+\langle J_M',L_M\rangle$ with the times $t$ and $0$. With (\ref{co:omega}) we get $\langle J_N(t),L_N'(t)\rangle=\langle J_M(0),L_M'(0)\rangle$. Let $J^1,J^2\in\mathcal S_v$ be the fields with $J^1_M(0)=J_M(0)$, $(J^1_M)'(0)=0$ and $J^2_N(t)=J_N(t)$, $(J^2_N)'(t)=0$. Then $\omega(J^1,L)=\omega(J^2,L)$ for all $L$, so $J^1=J^2$. If $J^1\ne0$, then $t$ is a cofocal time. If $J\ne J^1$, then $J-J^1$ shows that $t$ is a focal time. Conversely a field $J$ as in the definition of focal or cofocal times is in the kernel, by the same equations. So $\ker B_t$ is the direct sum of the spaces of the focal and of the cofocal fields.
+
+(b) Reversal maps $J$ to fields with $J_M(-s)$ and $J_N(-s)$, and the first statement follows. So $B_t$ is negative definite for $t\to-\infty$, and by (a) there are exactly $2(n-1)$ times at which $B_t$ is degenerate, counted with the dimension of the kernel. On the space $\{J_M(0)=0\}$ of dimension $n-1$ the form $B_t$ is strictly increasing, and the focal fields are in its kernel. So there are at most $n-1$ focal times with multiplicity (there are exactly $n-1$, see \cite{DA,WP}), and at least $n-1$ cofocal times. The set of the cofocal times is bounded by (a) and closed, and it is symmetric.
+\end{proof}
+
+\begin{lemma}\label{co:dlemma}
+{\rm(a)} $W_\xi$ is well defined, and $W_{\gamma\xi}(\gamma x,\gamma y)=W_\xi(x,y)$ for $\gamma\in\Gamma$. If $(x,y)=H_t(v)$, then $W_{v_+}(x,y)=t$ and $W_{v_-}(x,y)=-t$. So $D(H_t(v))\ge|t|$.
+
+{\rm(b)} For every $p\in X\times Y$ there is $v\in SX$ with $p=H_t(v)$ and $t=D(p)$.
+
+{\rm(c)} $|D(x,y)-D(x,y')|\le d(y,y')\le D(x,y)+D(x,y')$, and the same with $X$ and $Y$ exchanged. For every $s$ the set $\{D\le s\}$ is compact modulo $\Gamma$.
+\end{lemma}
+\begin{proof}
+(a) Let $v_+=w_+=\xi$. There is $s$ such that $\phi_sw$ and $v$ are in the same leaf of the strong stable foliation, and then $b_\xi(\pi w,\pi v)=s$. $\Psi$ commutes with the flow and maps strong stable leaves to strong stable leaves, so $b'_\xi(\pi\Psi w,\pi\Psi v)=s$. So $W_\xi$ does not depend on $v$. The invariance is clear. If $x=\pi v$ and $y=c_{\Psi v}(t)$, then $W_{v_+}(x,y)=-b'_{v_+}(c_{\Psi v}(t),c_{\Psi v}(0))=t$. The vector $-v$ has the forward end $v_-$, and $y=c_{\Psi(-v)}(-t)$. So $W_{v_-}(x,y)=-t$.
+
+(b) For two ends $\xi\ne\eta$ of a geodesic $c$ of $Y$ and a point $y_0$ of $c$ we have $b'_\xi(y,y_0)+b'_\eta(y,y_0)\ge0$, with equality if and only if $y$ is on $c$, and the same in $X$. So for $v\in S_xX$
+\[
+        W_{v_+}(x,y)+W_{v_-}(x,y)=-b'_{v_+}(y,\pi\Psi v)-b'_{v_-}(y,\pi\Psi v)\le0 ,
+\]
+with equality only if $y$ is on $c_{\Psi v}$. For $v$ with $\pi\Psi v=y$ the sum is $b_{v_+}(x,\pi v)+b_{v_-}(x,\pi v)\ge0$, with equality only if $x$ is on $c_v$. Let $t=D(x,y)$. If $W_\xi(x,y)=t$, let $v\in S_xX$ with $v_+=\xi$. Then $W_{v_-}(x,y)\le-t$, hence $=-t$, and $y=c_{\Psi v}(t')$ for some $t'$. By (a) $t'=t$. If $W_\xi(x,y)=-t$, then we take $v$ with $\pi\Psi v=y$ and $v_+=\xi$ and get $x=c_v(t')$, so $(x,y)=H_{-t'}(\phi_{t'}v)$ and $-t'=-t$. Then $(x,y)=H_t(-\phi_{t'}v)$.
+
+(c) $W_\xi(x,y')-W_\xi(x,y)=b'_\xi(y,y')$, and the maximum of $|b'_\xi(y,y')|$ over $\xi$ is $d(y,y')$. This gives the inequalities. If $D(x,y)\le s$ and $x$ is in a compact set, then $y$ is in a compact set.
+\end{proof}
+
+\section{Convexity}
+
+\begin{proposition}\label{co:convex}
+Let $T$ be the largest cofocal time. For every $s\ge T$ the function $\max(D,s)$ is convex on $X\times Y$. So $\{D\le s\}$ is a closed convex set.
+\end{proposition}
+
+A continuous function $u$ on an interval is convex if for every $r_0$ in the interior and every $\epsilon>0$ there is a $C^2$ function $q\le u$ near $r_0$ with $q(r_0)=u(r_0)$ and $q''(r_0)\ge-\epsilon$. Otherwise there are an affine function $a$ and $\eta>0$ such that $u(r)-a(r)+\eta r^2$ has a maximum in the interior of some interval, at $r_0$ say. Then $q''(r_0)+2\eta\le0$ for all these $q$, which is false for $\epsilon<2\eta$. We use this on geodesics. At points with $D\le s$ we take $q=s$. So we have to find $q$ at a point $p=(x,y)$ with $D(p)=t>T$.
+
+\begin{proof}[Proof of Proposition \ref{co:convex}]
+Let $p=(x,y)=H_t(v)$ with $t=D(p)>T$ as in Lemma~\ref{co:dlemma}(b).
+
+\emph{Step 1: $v$ has no focal time in $(t,\infty)$.} Let $s>t$ and $v'\in S_xX$. By Lemma~\ref{co:dlemma}
+\begin{equation}\label{co:far}
+     d(y,\pi\phi_s\Psi v')\ge D(H_s(v'))-D(x,y)\ge s-t ,
+\end{equation}
+with equality for $v'=v$. Let $J\in\mathcal S_v$, $J\ne0$, with $J_M(0)=0$, and $v(r)\in S_xX$ a curve with $v(0)=v$ and the derivative $J$ at $r=0$. Let $z(r)=\pi\phi_s\Psi v(r)$ and $\nu(r)=\phi_s\Psi v(r)$. Then $z'(0)=J_N(s)$, $\nu'(0)=J_N'(s)$, and $\langle z',\nu\rangle=0$ for all $r$, since $\Psi^*\alpha=\alpha$. Let $Z$ be the Jacobi field along $c_{\Psi v}$ with $Z(t)=0$ and $Z(s)=J_N(s)$. Let $g(r)=d(y,z(r))$ and let $\eta$ be the gradient of $d(y,\cdot)$. Then $g'=\langle z',\eta\rangle=\langle z',\eta-\nu\rangle$, and $\eta=\nu$ for $r=0$. By (\ref{co:far}) $g$ has a minimum at $r=0$, so
+\[
+     0\le\lim_{r\to0}\frac{g'(r)}r=\langle z'(0),(\eta-\nu)'(0)\rangle=\langle Z(s),Z'(s)\rangle-\langle J_N(s),J_N'(s)\rangle .
+\]
+Suppose that $J_N(t')=0$ with $t<t'<s$. Both terms are values of the index form of the curve $c_{\Psi v}|_{[t,s]}$, the first one for $Z$ and the second one for the field that is zero on $[t,t']$ and $J_N$ on $[t',s]$. This field has the same boundary values as $Z$ and it is not smooth, so its index is larger. This is a contradiction. Since $s$ is arbitrary, the claim follows.
+
+\emph{Step 2.} All cofocal times of $v$ are at most $T<t$. By Step 1 and Lemma~\ref{co:times} $B_s$ is not degenerate for $s>t$, so it is positive definite for all $s>t$.
+
+\emph{Step 3: a local function.} Let $\delta>0$, $s=t+\delta$ and $y_\delta=\pi\phi_s\Psi v$. Consider the map $H:SX\times\R\to X\times Y$, $H(w,\tau)=H_\tau(w)$, between manifolds of dimension $2n$. At $(v,s)$ its differential maps $J+a\dot\phi$, $J\in\mathcal S_v$, and $b\,\partial_\tau$ to
+\[
+      \big(J_M(0)+a\,v,\ J_N(s)+(a+b)\,\phi_s\Psi v\big) .
+\]
+It is injective, because $s$ is not a focal time. So near $(x,y_\delta)$ there are smooth functions $w$ and $\tau$ with $H_\tau(w)=\mathrm{id}$ and $w=v$, $\tau=s$ at $(x,y_\delta)$. By Lemma~\ref{co:dlemma}(a) $\tau\le D$. For a curve $(x(r),y(r))$ we have $\alpha(\frac d{dr}\phi_\tau\Psi w)=\tau'+\alpha(w')$, that is
+\begin{equation}\label{co:gradient}
+      \tau'=\langle y',\phi_\tau\Psi w\rangle-\langle x',w\rangle,\qquad\nabla\tau=(-w,\phi_\tau\Psi w) .
+\end{equation}
+So for a tangent vector $U=(J_M(0)+a\,v,\,J_N(s)+(a+b)\,\phi_s\Psi v)$ at $(x,y_\delta)$
+\begin{equation}\label{co:hess}
+       \Hess\tau(U,U)=\langle J_N(s),J_N'(s)\rangle-\langle J_M(0),J_M'(0)\rangle=B_s(J)\ge0 .
+\end{equation}
+
+\emph{Step 4.} Let $(x(r),y(r))$ be a geodesic with $(x(0),y(0))=p$ and $y'(0)=e$. Let $e_\delta$ be the vector at $y_\delta$ that is parallel to $e$ along $c_{\Psi v}$, and $y_\delta(r)$ the geodesic with the initial vector $e_\delta$. By Lemma~\ref{co:dlemma}(c)
+\[
+     D(x(r),y(r))\ \ge\ D(x(r),y_\delta(r))-d(y(r),y_\delta(r))\ \ge\ q(r):=\tau(x(r),y_\delta(r))-d(y(r),y_\delta(r)),
+\]
+with equality for $r=0$, since $\tau=t+\delta$ and $d=\delta$ there. By (\ref{co:hess}) the second derivative of the first term of $q$ at $r=0$ is not negative. The second derivative of $d(y(r),y_\delta(r))$ is the index of a normal Jacobi field on $[t,t+\delta]$ with the boundary values of a parallel field of length at most $|e|$. So it is at most the index of this parallel field, and this is at most $\kappa\delta|e|^2$ if $-\kappa$ is a lower bound for the curvature of $N$. So $q''(0)\ge-\kappa\delta|e|^2$. Since $\delta$ is arbitrary, the proof is complete.
+\end{proof}
+
+\section{Parallel lines}
+
+\begin{lemma}\label{co:parallel}
+Let $C_1\subset X\times Y$ be a nonempty closed convex $\Gamma$-invariant set.
+
+{\rm(a)} For every $v\in SX$ the set $I(v)=\{t\in\R:\ell_v^t\subset C_1\}$ is a closed interval and not empty, and $t\in I(v)$ if one point of $\ell_v^t$ is in $C_1$. Every point of $\ell_v^t$ has the distance $\frac1{\sqrt2}\dist(t,I(v))$ from $C_1$.
+
+{\rm(b)} There is $k_1\in[0,\infty]$ with $I(v)=[-k_1,k_1]$, or $I(v)=\R$ if $k_1=\infty$, for all $v$. So $H_0(SX)\subset C_1$. If $C_1/\Gamma$ is compact, then $k_1<\infty$.
+\end{lemma}
+\begin{proof}
+(a) The function $\dist(\cdot,C_1)$ is convex and $\Gamma$-invariant, and the line $\ell_v^t$ stays in $H_t(SX)$, which is compact modulo $\Gamma$. So the function is bounded on $\ell_v^t$, hence it is a constant $a$. Let $p(s)\in C_1$ be the nearest point to $\ell_v^t(s)$. For $s_1<s_2$ let $\sigma$ be the geodesic in $C_1$ from $p(s_1)$ to $p(s_2)$, parametrized by $[s_1,s_2]$. The function $d(\ell_v^t(s),\sigma(s))$ is convex, it has the value $a$ at both ends, and it is at least $a$. So it is equal to $a$, and $\sigma=p$ on $[s_1,s_2]$. Hence $p$ is a complete geodesic at the constant distance $a$ from $\ell_v^t$. Its two components have bounded distance from $c_v$ and $c_{\Psi v}$. The curvature of $X$ and $Y$ is negative, so $p(s)=(c_v(s+a_1),c_{\Psi v}(s+a_2))$ with constants $a_1,a_2$, and $p$ is the line $\ell_v^{t'}$ with $t'=a_2-a_1$, up to the parametrization. So $I(v)\neq\emptyset$. If $C_1$ contains a line $\ell_v^{t'}$ and a point of $\ell_v^t$, then it contains the strip between $\ell_v^{t'}$ and $\ell_v^t$ in the flat plane $c_v\times c_{\Psi v}$, because $C_1$ is closed and convex. So $I(v)$ is an interval, and it is closed. The distance of $\ell_v^t$ and $\ell_v^{t'}$ is $|t-t'|/\sqrt2$, and the nearest points to $\ell_v^t$ in $C_1$ are on the line $\ell_v^{t'}$ with $t'\in I(v)$ nearest to $t$.
+
+(b) Let $C_1/\Gamma$ be compact. Since $D(H_t(v))\ge|t|$ and $D$ is bounded on $C_1$, the intervals $I(v)=[c_-(v),c_+(v)]$ have a common bound $s$. By (a) $c_+(v)=s-\sqrt2\dist(H_s(v),C_1)$, so $c_+$ is continuous. It is invariant under $\Gamma$ and under the geodesic flow, and the geodesic flow of $M$ has a dense orbit. So $c_+$ is a constant $k_1$. The line $\ell_{-v}^{-t}$ is $\ell_v^t$ with the opposite orientation, because $\Psi(-v)=-\Psi(v)$. So $I(-v)=-I(v)$ and $c_-(v)=-c_+(-v)=-k_1$. Since $c_-\le c_+$, we have $k_1\ge0$. In general $C_1$ is the union of the sets $C_1\cap\{D\le s\}$, $s$ large, which are closed, convex and invariant by Proposition~\ref{co:convex} and have compact quotients. Since $D$ is bounded on each line $\ell_v^t$, the set $I(v)$ of $C_1$ is the union of the intervals of these sets. So the general case follows.
+\end{proof}
+
+\section{Proofs of the theorems}\label{co:proofs}
+
+\begin{proof}[Proof of Theorem \ref{co:iff}]
+Let the action be convex cocompact. Then the lengths are proportional by \cite[Theorem~1.2]{DL}. We give a short proof for our case. Let $C_1$ be a closed convex invariant set with compact quotient. It is a proper $\mathrm{CAT}(0)$ space on which $\Gamma$ acts properly and cocompactly, and $\Gamma$ is a hyperbolic group. So $C_1$ is a hyperbolic space with the boundary $\partial\Gamma$. The two components of a ray in $C_1$ are geodesics of constant speed. We call the quotient of the two speeds, a number in $[0,\infty]$, the slope of the ray. Rays with the same end have bounded distance, so they have the same slope. Taking all rays from one point we see that the slope is a continuous function on $\partial\Gamma$. It is invariant under $\Gamma$, and $\Gamma$ has a dense orbit in $\partial\Gamma$. So the slope is constant. Every $\gamma\ne1$ has an axis in $C_1$, and its slope is $\ell_N(\gamma)/\ell_M(\gamma)$.
+
+Let $\ell_N=\lambda\ell_M$. The geodesics of $X\times Y$ are the pairs of geodesics of constant speed. So $X\times Y$ has the same geodesics, and the same closed convex sets, if the metric of $Y$ is multiplied by a constant, and we may assume that $\ell_M=\ell_N$. By Proposition~\ref{co:convex} and Lemma~\ref{co:dlemma}(c) the set $\{D\le s\}$ is closed, convex, invariant and compact modulo $\Gamma$ for every $s\ge T$, and for large $s$ it is not empty.
+\end{proof}
+
+Corollary~\ref{co:equivalent} follows from Theorem~\ref{co:iff}, because an equivariant isometry from $X$ to $Y$ with a multiple of its metric is the lift of an isometry between $M$ and a multiple of $N$ that induces the marking, and the multiple is determined by the lengths.
+
+\begin{lemma}\label{co:midpoint}
+Let $K$ be a compact convex set of diameter $2k>0$ in a Hadamard manifold. There is $m\in K$ with $d(z,m)\le\sqrt3\,k$ for all $z\in K$.
+\end{lemma}
+\begin{proof}
+Let $y,y'\in K$ with $d(y,y')=2k$ and let $m$ be their midpoint. For $z\in K$ nonpositive curvature gives $d(z,m)^2\le\frac12d(z,y)^2+\frac12d(z,y')^2-k^2\le3k^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{co:core} and of the first statement of Theorem \ref{co:time}]
+Let $C$ be the intersection of all nonempty closed convex invariant sets. By Lemma~\ref{co:parallel} each of them contains $H_0(SX)$. So $C$ is not empty, and it is the closed convex hull of $H_0(SX)$. By the proof of Theorem~\ref{co:iff} $C/\Gamma$ is compact. Let $k$ be the number $k_1$ of Lemma~\ref{co:parallel} for $C$, so $I(v)=[-k,k]$ for all $v$. If $u$ is a convex invariant function and $a$ is a value of $u$ on $C$, then $\{u\le a\}$ is closed, convex, invariant and not empty. So $u\le a$ on $C$ for every value $a$ of $u$ on $C$, and $u$ is constant on $C$.
+
+\emph{Step 1:} $\{D\le k\}\subset C$. If $t=D(p)\le k$, then $p=H_t(v)$ for some $v$, and $t\in I(v)$.
+
+\emph{Step 2: every focal or cofocal time is at most $k$.} Let $t>k$. The function $\varrho=\dist(\cdot,C)$ is convex, and it is of class $C^1$ outside of $C$. The nearest point of $C$ to $H_t(v)$ is the nearest point of $\ell_v^k$ in the flat plane $c_v\times c_{\Psi v}$. So $\nabla\varrho=\frac1{\sqrt2}(-v,\phi_t\Psi v)$ at $H_t(v)$. The gradient of a convex function is monotone. So for a curve $v(r)$ with the derivative $J\in\mathcal S_v$ at $r=0$ the product of the derivative of $\nabla\varrho$ along $H_t(v(r))$ with the tangent vector of this curve is not negative. This product is $\frac1{\sqrt2}B_t(J)$. Hence $B_t\ge0$ for all $t>k$ and all $v$. Since $B_t(J)$ is strictly increasing in $t$, it is positive for $t>k$ and $J\ne0$, and by Lemma~\ref{co:times} there are no focal and no cofocal times larger than $k$. So $T\le k$.
+
+\emph{Step 3: $k=T$ and $C=\{D\le k\}$.} Let $\mu$ be the minimum of $D$. It exists by Lemma~\ref{co:dlemma}(c). By Proposition~\ref{co:convex} $\{D\le\max(T,\mu)\}$ is a closed convex invariant set, and it is not empty. So it contains $C$. Since $H_k(v)\in C$ and $D(H_k(v))\ge k$, we get $k\le\max(T,\mu)$. If $\mu\le T$, then $k\le T$, so $k=T$ by Step 2, and $C\subset\{D\le k\}$. With Step 1 the claim follows. Suppose that $\mu>T$. Then $D=\mu$ on $C$, since $C\subset\{D\le\mu\}$. Let $x\in X$ and $K_x=\{y:(x,y)\in C\}$. This is a compact convex set, and it is not empty, since $H_0(v)\in C$ for $v\in S_xX$. By Lemma~\ref{co:dlemma}(c) its diameter is at most $2\mu$. Let $y\in K_x$. We have $(x,y)=H_\mu(v)$ for some $v\in S_xX$, so $\mu\in I(v)$, and therefore $-\mu\in I(v)$ and $H_{-\mu}(v)\in C$. So $\pi\phi_{-\mu}\Psi v$ is a point of $K_x$ at the distance $2\mu$ from $y$. This is true for every $y\in K_x$, and $\mu>T\ge0$. By Lemma~\ref{co:midpoint} this is impossible.
+
+\emph{The boundary.} Now $C=\{D\le k\}$. $\{D<k\}$ is open and contained in $C$, so $D=k$ on $\partial C$. If $D(p)=k$, then $p=H_k(v)$ for some $v$. Conversely, $H_k(v)\in C$, so $D(H_k(v))=k$, and $H_k(v)\in\partial C$, because $H_t(v)\notin C$ for $t>k$. The nearest point argument in Step 2 shows that $(-v,\phi_k\Psi v)$ is an outer normal at $H_k(v)$. The last statement of (b) is $I(v)=[-k,k]$. This proves (a) and (b).
+
+(c) The geodesic that starts at $H_k(v)$ in the direction $(v,-\phi_k\Psi v)$ stays in the flat plane, and after the length $\sqrt2k$ it is at the point $(c_v(k),c_{\Psi v}(0))=H_{-k}(\phi_kv)=H_k(-\phi_kv)$. By (b) this is a point of $\partial C$ with the outer normal $(\phi_kv,-\Psi v)$, which is the direction of the geodesic at this point.
+
+(d) Let $(x,y)=H_t(v)$ with $t=D(x,y)$. The point $y'=\pi\phi_{-k}\Psi v$ is in $K_x$, and $d(y,y')=t+k$. For all $y''\in K_x$ we have $d(y,y'')\le D(x,y)+D(x,y'')\le t+k$ by Lemma~\ref{co:dlemma}(c). This is (\ref{co:width}). If $y\in\partial K_x$, then $(x,y)\in\partial C$, so $(x,y)=H_k(v)$ with $v\in S_xX$, and by (\ref{co:width}) there is $y'\in K_x$ with $d(y,y')=2k$. Conversely $\pi\phi_k\Psi v\in\partial K_x$ for $v\in S_xX$, because $H_t(v)\notin C$ for $t>k$. By (\ref{co:width}) and $D\le k$ on $C$ the diameter is $2k$. The function $y\mapsto D(x,y)$ is a maximum of convex functions plus a constant.
+
+It remains to show in (c) that the points $(c_v(r),c_{\Psi v}(k-r))$, $0<r<k$, are interior points of $C$. Let $(x,y)$ be one of them. It is $H_{k-2r}(\phi_rv)$. So $y$ is an interior point of the geodesic segment from $\pi\phi_{-k}\Psi\phi_rv$ to $\pi\phi_k\Psi\phi_rv$, which has the length $2k$, and its end points are in $K_x$. Let $y'\in K_x$. Its distances from the end points are at most $2k$. If $y'$ is not on the line of the segment, then $d(\cdot,y')$ is strictly convex on the segment, because $Y$ has negative curvature, so $d(y,y')<2k$. If $y'$ is on this line, then it is on the segment, and again $d(y,y')<2k$. By (\ref{co:width}) $D(x,y)<k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{co:time}]
+The first sentence was proved above. The derivative of $|J_N(s+k')|^2-|J_M(s)|^2$ with respect to $s$ is $2B_{k'}(J)$ at the vector $\phi_sv$. By Step 2 in the proof of Theorem~\ref{co:core} and continuity $B_k\ge0$ everywhere. If $k'<k$ and $J$ is a cofocal field of $v$ for the time $k$, then $B_{k'}(J)<B_k(J)=0$. So $k$ is the least number. If $J$ is bounded for $s\to\infty$, then $J_M$ and $J_N$ are stable and tend to zero, and a nondecreasing function with the limit zero is at most zero. The other inequality follows if we exchange the roles of $M$ and $N$: the conjugacy is then $\Psi^{-1}$, the function $D$ and the number $k$ are the same, and we get $|J_M(s+k)|\le|J_N(s)|$.
+
+For the last statement let $J_M'(0)=0=J_N'(k)$. The function $s\mapsto B_k(J)$ at $\phi_sv$ is not negative, and it is zero for $s=0$. So its derivative at $s=0$ vanishes. This derivative is $|J_N'(k)|^2-\langle R(J_N,\dot c)\dot c,J_N\rangle(k)-|J_M'(0)|^2+\langle R(J_M,\dot c)\dot c,J_M\rangle(0)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{co:rigid}]
+(i)$\Rightarrow$(iv): Let $F:X\to Y$ be the equivariant lift of the isometry. Then $dF$ commutes with the flows and with $v\mapsto-v$, so $\Psi=dF$. Hence $b_\xi(x,\pi v)=b'_\xi(F(x),\pi\Psi v)$ and $W_\xi(x,y)=b'_\xi(F(x),y)$. So $D(x,y)=d(F(x),y)$, and this is a convex function on $X\times Y$.
+
+(iv)$\Rightarrow$(iii): If $D$ is convex, then it is constant on $C$ by Theorem~\ref{co:core}(a). On $\partial C$ it is equal to $k$. So $C=\{D=k\}=\partial C$.
+
+(iii)$\Rightarrow$(ii): Let $k>0$ and $x\in X$. By Lemma~\ref{co:midpoint} there is $m\in K_x$ with $d(y',m)\le\sqrt3k$ for all $y'\in K_x$. By (\ref{co:width}) $D(x,m)\le(\sqrt3-1)k<k$. So $(x,m)$ is an interior point of $C$.
+
+(ii)$\Rightarrow$(i): If $k=0$, then $K_x$ has the diameter zero, so it is a point $F(x)$, and $F:X\to Y$ is equivariant. By $D(x,F(x))=0$ we have $W_\xi(x,F(x))=0$ for all $\xi$ and $x$. So $b_\xi(x,x')=b'_\xi(F(x),F(x'))$ for all $x,x'\in X$. The maximum over $\xi$ gives $d(x,x')=d(F(x),F(x'))$. Since $X$ and $Y$ have the same dimension, $F$ is an isometry.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{co:harmonic}]
+\emph{Outside of $C$.} Let $E=\{D>k\}$. By Lemma~\ref{co:parallel}(a) the point $H_t(v)$, $t>k$, has the distance $(t-k)/\sqrt2$ from $C$. So $D(H_t(v))=t$, because for $p\in E$ with $p=H_{D(p)}(w)$ the distance is also $(D(p)-k)/\sqrt2$. The gradient of $\varrho=\dist(\cdot,C)$ at this point determines $v$. So $H:SX\times(k,\infty)\to E$ is a bijection. By Step 2 in the proof of Theorem~\ref{co:core} and the formula for the differential of $H$ in Step 3 of the proof of Proposition~\ref{co:convex} it is a local diffeomorphism. So $D$ is smooth on $E$, where it is the function $\tau$ of that step, and by (\ref{co:hess}) $\Hess D\ge0$ with the null space $\spn\{(v,0),(0,\phi_t\Psi v)\}$ at $H_t(v)$, since $B_t$ is positive definite for $t>k$. For each $t>k$ the level set $\{D=t\}$ is foliated by the lines $\ell_v^t$.
+
+\emph{Harmonic maps.} $D\circ f$ is invariant under $\pi_1(P)$, so it has a maximum $t$. Suppose that $t>k$. On the open set $\{D\circ f>k\}$ we have
+\[
+      \Delta(D\circ f)=\sum_i\Hess D(df(e_i),df(e_i))\ge0
+\]
+for local orthonormal frames $e_i$. By the maximum principle the set $\{D\circ f=t\}$ is open. It is closed, so $D\circ f=t$ everywhere, and $\Hess D(df(e),df(e))=0$ for all $e$. So $df(e)$ is in the null space, and it is orthogonal to $\nabla D=(-v,\phi_t\Psi v)$. Hence $df(e)$ is a multiple of $(v,\phi_t\Psi v)$, which is tangent to $\ell_v^t$. So $f(\tilde P)$ is contained in one line $\ell_v^t$ of the foliation. The elements of $\rho(\pi_1(P))$ map $f(\tilde P)$ to itself. Since different lines of the foliation are disjoint, they preserve this line, and its first component $c_v$. The stabilizer of a geodesic of $X$ in $\Gamma$ is cyclic, because $\Gamma$ is torsion free and acts properly. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{co:graph}]
+There is exactly one harmonic map $h$ that induces the marking, by Eells and Sampson \cite{ES} and Hartman \cite{Hart}. The map $x\mapsto(x,\tilde h(x))$ is harmonic and equivariant for the identity of $\Gamma$, and $\Gamma$ is not cyclic. So $G\subset C$. The closed convex hull of $G$ is invariant, so it contains $C$, and it is contained in $C$. If $h$ is an isometry, then $G$ is a totally geodesic submanifold, and it is convex. If $G$ is convex, then $G$ is a closed convex invariant set, so $G=C$, and $C$ has no interior points. By Theorem~\ref{co:rigid} and its proof $k=0$ and $\tilde h(x)$ is the only point of $K_x$, and $\tilde h$ is an isometry.
+\end{proof}
+
+\section{A gap for the width}
+
+\begin{corollary}\label{co:gap}
+Let $n\ge2$ and $\kappa\ge1$, and let $\rho>0$ be the number of \cite[Theorem~1.14]{GoelBZ}, which depends only on $n$ and $\kappa$. Let $M,N$ be closed negatively curved manifolds of dimension $n$ with equal marked length spectra and $-\kappa\le\sec_N\le-1$, and let $k$ be the number of Theorem~\ref{co:core}. If $k<\rho/(\sqrt3-1)$, then $k=0$.
+\end{corollary}
+\begin{proof}
+Assume that $k>0$. We can also assume that $M$ and $N$ are orientable. An element of $\Gamma$ preserves the orientation of $X$ if and only if it preserves the orientation of the sphere $\partial\Gamma$, and the same holds for $Y$. So the orientation coverings of $M$ and $N$ belong to the same subgroup of $\Gamma$. They have equal marked length spectra with the same map $\Psi$, so $k$ does not change by Theorem~\ref{co:time}. We choose the orientations such that the marking has degree one.
+
+We recall what \cite[Theorem~1.14]{GoelBZ} says about the number $\rho$. Fix $y_0\in Y$. Let $E$ be the injective hull of $Y$, in its form as a space of functions on $\partial\Gamma$ with the distance $\sup|e-e'|$, which contains $y\in Y$ as the function $\xi\mapsto b'_\xi(y,y_0)$. Every integral $n$-cycle $Z$ in $E/\Gamma$ that is in the class of $N$ and whose support lies in the $\rho$-neighbourhood of $N$ has at least the volume of $N$, and equality holds only for $Z=[N]$. Here the volume is the inscribed Riemannian volume. For $x\in X$ let $e_x(\xi)=b_\xi(x,\pi v)-b'_\xi(y_0,\pi\Psi v)$, where $v_+=\xi$. As in Lemma~\ref{co:dlemma}(a) this does not depend on $v$. For $v\in SX$ with the ends $\xi,\zeta$ we have
+\[
+     e_x(\xi)+e_x(\zeta)=b_\xi(x,\pi v)+b_\zeta(x,\pi v)-\big(b'_\xi(y_0,\pi\Psi v)+b'_\zeta(y_0,\pi\Psi v)\big)\ \ge\ -\big(b'_\xi(y_0,\pi\Psi v)+b'_\zeta(y_0,\pi\Psi v)\big),
+\]
+with equality if $x$ is on $c_v$. So $e_x$ is an extremal function, that is, a point of $E$. The map $x\mapsto e_x$ is equivariant, and it preserves distances, since $e_x-e_{x'}=b_\cdot(x,x')$. The distance of $e_x$ and $y$ is $D(x,y)$. By Lemma~\ref{co:midpoint} and (\ref{co:width}) there is $m\in K_x$ with $D(x,m)\le(\sqrt3-1)k<\rho$. The map $M\to E/\Gamma$ followed by the quotient of an equivariant Lipschitz map $E\to Y$ is homotopic to the marking, since both have equivariant lifts to $Y$. So the image $Z$ of $[M]$ is in the class of $N$, and it is a cycle as in the theorem. Its volume is at most $\operatorname{vol}M$, and $\operatorname{vol}M=\operatorname{vol}N$ because $\Psi$ preserves the contact forms. So $Z=[N]$. By the proof of \cite[Proposition~1.18]{GoelBZ} the map $x\mapsto e_x$ has its image in $Y$ and is the lift of an isometry from $M$ to $N$ that induces the marking. By Theorem~\ref{co:rigid} $k=0$, a contradiction.
+\end{proof}
+
+Let $M$ and $N$ have equal marked length spectra and suppose that they are not isometric. That neither of them lies in the $\rho$-neighbourhood of the other in $E/\Gamma$, if both satisfy curvature bounds, is already in \cite[Remark~(e) at the end of Section~21]{GoelBZ}. New in Corollary~\ref{co:gap} is the relation with the width of $C$, by the identity $\|e_x-y\|=D(x,y)$ and the bound for the minimum of $D(x,\cdot)$. The map $x\mapsto e_x$ is, up to the notation, a map of Biswas \cite{BiM}.
+
+\section{Remarks on Part 2}\label{co:remarks}
+
+(a) \emph{Flat space.} Let $K\subset\R^n$ be a convex body of constant width $2k$ with a smooth support function that is not a ball, and let $\mathbb Z^n$ act on $\R^n\times\R^n$ by $(x,y)\mapsto(x+a,y+a)$. The set $C=\{(x,y):y-x\in K\}$ is closed, convex and invariant, with a compact quotient. It has the constant width $\sqrt2k$, its slices are translates of $\pm K$, and its boundary is a union of lines. It belongs to the diffeomorphism $\Psi(x,v)=(x+g(v),v)$ of the unit tangent bundle, which commutes with the geodesic flow. Here $g(v)=\frac12(p(v)+p(-v))$, where $p(v)$ is the point of $\partial K$ with the outer normal $v$. So the properties in Theorem~\ref{co:core}(b), (c), (d) do not exclude $k>0$. In flat space $C$ is not the smallest invariant convex set, because there are many parallel lines. A proof that $k=0$ has to use negative curvature in a stronger way.
+
+(b) \emph{Finsler metrics.} Let $h$ be a diffeomorphism of $SN$ that is $C^2$ close to the identity, preserves the contact structure $\ker\alpha$ and commutes with $v\mapsto-v$. The spheres $h(S_yN)$ are the leaves of a foliation of $SN$. The contact form $\alpha$ vanishes on them, so at each point $w$ it gives a covector on the space of leaves, and for fixed leaf these covectors form a symmetric, strictly convex hypersurface. Here it is enough that $h$ is close to the identity in $C^2$: the Reeb field of $h^*\alpha$ is then close in $C^1$ to the geodesic field, so the Gauss map of each hypersurface is close in $C^1$ to the identity, and the hypersurface is strictly convex. So the space of leaves is a closed manifold with a reversible Finsler metric, and the geodesic flow of this metric is the one of $N$. In this way one gets an infinite dimensional family of Finsler metrics with the marked length spectrum of $N$. One-parameter families of such metrics are constructed with Hamiltonians in the proof of Theorem~\ref{fi:variation}(a), and Part~3 shows where the Riemannian metrics are in it. So a proof of the conjecture of Burns and Katok has to use that both metrics are Riemannian.
+
+(c) \emph{Convex functions.} For a pair $M,N$ with equal marked length spectra that is not isometric every invariant convex function on $X\times Y$ is constant on a set with interior points. By Theorem~\ref{co:rigid} the conjecture says that the function $D$, which is convex in each variable, is convex. At a point with $D=t>0$ near which $D$ is of class $C^2$ the gradient of $D$ determines $v$, and the Hessian of $D$ is the form $B_t$ of (\ref{co:hess}). It is not negative on the two subspaces $TX\oplus0$ and $0\oplus TY$, and everything depends on the mixed derivatives.
+
+(d) \emph{Non-smooth spaces.} The proof of Proposition~\ref{co:convex} uses the differential of $\Psi$. We do not know whether Theorem~\ref{co:iff} holds for cocompact actions on $\mathrm{CAT}(-1)$ spaces, where the theorem of Dey and Liu is true, see Question~\ref{q:cat}.
+
+\part{Riemannian metrics among Finsler metrics}
+
+\section{A functional on Finsler metrics}\label{fi:results}
+
+In this part $X$ is the generator of a flow and not a universal cover, and $K_x$ is a unit co-ball and not a slice of a convex core.
+
+\paragraph{Finsler metrics.} Let $Q$ be a closed connected manifold of dimension $n\ge2$. We describe a Finsler metric on $Q$ by its dual norm, a continuous function $H:T^*Q\to[0,\infty)$ that is positively homogeneous of degree one on the fibres, and smooth and positive outside the zero section, such that the unit co-balls $K_x=\{p\in T^*_xQ:H(p)\le1\}$ are strongly convex. That is, the Hessian of $H^2$ on the fibres is positive definite outside zero. The metric is \emph{reversible} if $H(-p)=H(p)$, and it is Riemannian if all $K_x$ are ellipsoids with centre $0$. Let $S^*Q=\{H=1\}$ be the unit co-sphere bundle and $\lambda$ the Liouville form of $T^*Q$. Its restriction to $S^*Q$ is a contact form, and the Reeb field $X$ of this form generates the geodesic flow. The Holmes--Thompson volume of $H$ is
+\begin{equation}\label{fi:HT}
+     \vol(Q,H)=\frac1{\omega_n}\int_Q|K_x|\,dx=\frac1{n!\,\omega_n}\int_{S^*Q}|\lambda\wedge(d\lambda)^{n-1}| ,
+\end{equation}
+where $\omega_n$ is the volume of the unit ball in $\R^n$. The Lebesgue measure of $K_x$ is a density on $T_xQ$, so the first integral makes sense. For a Riemannian metric this is the Riemannian volume.
+
+Let $V$ be a closed manifold of dimension $2n-1$ with a contact form $\alpha$. We write $\Fc(V,\alpha)$ for the class of all triples $(Q,H,\psi)$, where $H$ is a Finsler metric on a closed manifold $Q$ and $\psi:V\to S^*Q$ is a diffeomorphism with $\psi^*\lambda=\alpha$. So these are the Finsler metrics whose geodesic flow is conjugate to the Reeb flow of $\alpha$ by a map that preserves the contact forms. By (\ref{fi:HT}) all of them have the same Holmes--Thompson volume, which we call $\vol(\alpha)$.
+
+A \emph{smooth family} in $\Fc(V,\alpha)$ is a family $(Q,H_s,\psi_s)$ with fixed $Q$ such that $H_s$ and $\psi_s$ depend smoothly on $s\in(-\epsilon,\epsilon)$. A metric in $\Fc(V,\alpha)$ is called a \emph{critical point} of a functional if the derivative at $s=0$ is zero for every smooth family that starts at this metric.
+
+\paragraph{The functional.} For a compact set $K\subset\R^n$ of positive measure let
+\begin{equation}\label{fi:v}
+     S_K=\int_Kp\otimes p\,dp,\qquad v(K)=\beta_n\,(\det S_K)^{\frac1{n+2}},\qquad \beta_n=\omega_n^{\frac2{n+2}}(n+2)^{\frac n{n+2}} .
+\end{equation}
+For a linear isomorphism $A$ we have $S_{AK}=|\det A|\,A\,S_K\,A^T$, hence $v(AK)=|\det A|\,v(K)$. So $v(K_x)$ is a density on $T_xQ$, as $|K_x|$ is, and
+\[
+     \Vc(Q,H)=\frac1{\omega_n}\int_Qv(K_x)\,dx
+\]
+is well defined. For a Riemannian metric it is the volume. In the general case let $L_x\subset T_x^*Q$ be the unique ellipsoid with centre $0$ that has the same second moments as $K_x$, that is, $S_{L_x}=S_{K_x}$. (In a basis in which $S_{K_x}$ is a multiple of the identity it is a ball.) Since $v(K)$ depends only on $S_K$, and $v(L)=|L|$ for ellipsoids $L$ with centre $0$, we have $v(K_x)=|L_x|$. So $\Vc(Q,H)$ is the volume of the Riemannian metric with the unit co-balls $L_x$. See also Remark (a) in Section~\ref{fi:remarks}.
+
+\begin{theorem}\label{fi:main}
+{\rm(a)} Every $(Q,H,\psi)\in\Fc(V,\alpha)$ satisfies $\Vc(Q,H)\ge\vol(\alpha)$, and equality holds if and only if $H$ is Riemannian.
+
+{\rm(b)} $(Q,H,\psi)$ is a critical point of $\Vc$ in $\Fc(V,\alpha)$ if and only if the function
+\begin{equation}\label{fi:Phi}
+      \Phi(x,p)=v(K_x)\,S_{K_x}^{-1}(p,p)
+\end{equation}
+is constant along the orbits of the geodesic flow of $H$ on $S^*Q$.
+
+{\rm(c)} If the Reeb flow of $\alpha$ has a dense orbit, then $(Q,H,\psi)$ is a critical point of $\Vc$ in $\Fc(V,\alpha)$ if and only if $H$ is Riemannian.
+
+Statements {\rm(b)} and {\rm(c)} are also true in the class of reversible metrics, where $V$ is given with an involution $\tau$ such that $\tau^*\alpha=-\alpha$ and $\psi(\tau(w))=-\psi(w)$.
+\end{theorem}
+
+Since $v(AK)=|\det A|\,v(K)$, the function $\Phi$ does not depend on the choice of a basis of $T_x^*Q$. It is the restriction of the square of a Riemannian co-metric to the unit co-spheres of $H$. So a critical point is a metric for which a certain Riemannian co-metric, given by the metric itself, is a first integral of the geodesic flow. The dense orbit is needed in (c): for a flat torus with a smooth and strongly convex norm that is not Euclidean $\Phi$ depends only on $p$, so this metric is a critical point, and it is not Riemannian.
+
+\begin{theorem}\label{fi:variation}
+{\rm(a)} Let $(Q,H,\psi)\in\Fc(V,\alpha)$ and let $u$ be a smooth function on $S^*Q$. There is a smooth family $(Q,H_s,\psi_s)$ in $\Fc(V,\alpha)$ that starts at this metric with
+\[
+       -\frac{\partial}{\partial s}\Big|_{s=0}\log H_s=Xu\qquad\text{on }S^*Q .
+\]
+Conversely, for every smooth family in $\Fc(V,\alpha)$ the left side is equal to $Xu$ for a smooth function $u$. If the metric is reversible and $u(-p)=-u(p)$, then there is such a family of reversible metrics.
+
+{\rm(b)} Let $H$ be Riemannian, and let $a_l$ be the part of $a=Xu$ of degree $l$ in the decomposition into spherical harmonics on the unit spheres $S_x^*Q$. Then
+\[
+      \frac{d^2}{ds^2}\Big|_{s=0}\Vc(Q,H_s)=2n\sum_{l\ne0,2}\int_Q\langle a_l^2\rangle_x\,d\vol(x),
+\]
+where $\langle\,\cdot\,\rangle_x$ is the mean value over $S_x^*Q$.
+
+{\rm(c)} Let $H$ be Riemannian with negative sectional curvature. Then the second derivative in {\rm(b)} is positive, unless $u$ is the sum of a constant and a one-form, that is, $u(p)=c+p(w(x))$ for a vector field $w$ on $Q$. (With the metric we identify $S^*Q$ and $SQ$, and vector fields and one-forms.)
+\end{theorem}
+
+In the exceptional case of (c) the family is trivial to first order: $Xu$ is then, up to a factor, the Lie derivative of the metric in the direction of $w$.
+
+\paragraph{Marked length spectra.} Let $N$ be a closed Riemannian manifold of negative curvature and $\alpha$ the contact form of its unit tangent bundle $SN$. Let $M$ be a closed Riemannian manifold of negative curvature with the same marked length spectrum as $N$. Then there is a conjugacy of the geodesic flows by Hamenst\"adt \cite{Ha1}, and it is smooth and preserves the contact forms by \cite[Theorem~1.1]{WP} and \cite{GoelS}. So $M\in\Fc(SN,\alpha)$.
+
+Conversely, all metrics $(Q,H,\psi)$ in $\Fc(SN,\alpha)$ have the marked length spectrum of $N$, for the marking that is given by $\psi$. For $n\ge3$ we have $\pi_1(S^*Q)=\pi_1(Q)$ and $\pi_1(SN)=\pi_1(N)$. For $n=2$ the group $\pi_1(S^*Q)\cong\pi_1(SN)$ is not virtually solvable, so $Q$ has negative Euler characteristic like $N$, and the fibre generates the largest cyclic normal subgroup of $\pi_1(SN)$ and of $\pi_1(S^*Q)$. So in both cases $\psi$ gives an isomorphism of $\pi_1(N)$ and $\pi_1(Q)$, and it maps closed geodesics to closed geodesics of the same length, class by class. In particular every nontrivial free homotopy class of $Q$ contains exactly one closed geodesic of $H$, and its length is what we call the marked length of the class. The geodesic flow of $N$ has a dense orbit. So Theorem~\ref{fi:main} says that a pair $M,N$ with equal marked length spectra gives two critical points of $\Vc$ on the lowest level, and that there is no critical point on a higher level.
+
+\begin{corollary}\label{fi:lengths}
+Let $N$ be a closed Riemannian manifold of negative curvature and $u$ a smooth function on $SN$ with $u(-v)=-u(v)$ that is not a one-form. Let $H_s$, $s\in(-\epsilon,\epsilon)$, be a family of reversible Finsler metrics in $\Fc(SN,\alpha)$ as in Theorem~\ref{fi:variation}(a), with $H_0$ the metric of $N$. Then all $H_s$ have the same marked length spectrum and the same Holmes--Thompson volume as $N$, and there is $\epsilon'>0$ such that the metrics $H_s$, $0\le s<\epsilon'$, are pairwise not isometric.
+\end{corollary}
+
+So the conjecture of Burns and Katok is false for reversible Finsler metrics, in every dimension $n\ge2$ and as close to a given Riemannian metric as one likes. This is known: Cossarini and Sabourau \cite[Theorem~14.1]{CoS} proved that every reversible Finsler metric on a closed manifold of dimension at least two has arbitrarily small deformations of this kind that are not isometric to it, and in their introduction they say that on closed surfaces there is an infinite dimensional family of them modulo isometries. Corollary~\ref{fi:lengths} adds that near a negatively curved Riemannian metric every odd function $u$ that is not a one-form gives a family without repetitions, and that this can be seen with $\Vc$. A proof of the conjecture has to use that both metrics are Riemannian, and $\Vc$ measures this property.
+
+\paragraph{Relation to earlier work.} Burns and Hind \cite{BH} found Finsler metrics on surfaces with the length spectrum of a given Riemannian metric that are not Riemannian. Cossarini and Sabourau \cite[Section~14]{CoS} use the same construction as in Theorem~\ref{fi:variation}(a), with Hamiltonians of compact support, for all reversible Finsler metrics. Their main theorem says that on a closed surface a reversible Finsler metric with Anosov geodesic flow has the least area among the reversible Finsler metrics with marked lengths that are not smaller. Deformations of Finsler metrics by contact transformations were used by \'Alvarez Paiva and Balacheff \cite{AB} for systolic inequalities. Finsler metrics that are not reversible and have the same marked length spectrum as a given reversible metric are studied by Barthelm\'e \cite{Ba}. Inequalities between the volume of a body and its second moments, with equality for ellipsoids, are classical. For convex bodies and Legendre ellipsoids see Milman and Pajor \cite{MP}, and for related ellipsoids Lutwak, Yang and Zhang \cite{LYZ}. In Finsler geometry the second moments of the unit balls in the tangent spaces define the Binet--Legendre metric of Matveev and Troyanov \cite{MT}, which is an important tool. We use the unit co-balls, because their measure is related to the contact form.
+
+Part (a) of Theorem~\ref{fi:main} is a classical inequality in each fibre, together with the fact that the Holmes--Thompson volume is constant on the class. There is a similar statement for another volume. By a theorem of Dur\'an \cite{Du}, see \cite[p.~8]{AB}, the Holmes--Thompson volume of a reversible Finsler manifold is smaller than its Hausdorff measure, unless the metric is Riemannian. So for the reversible metrics of the class the Hausdorff measure is also at least $\vol(\alpha)$, with equality exactly for the Riemannian metrics. Centore \cite{Ce}, see \cite[p.~3]{MT}, compares the Hausdorff measure with the volume of the Binet--Legendre metric. New in Theorems~\ref{fi:main} and~\ref{fi:variation} are, as far as we know, the description of the critical points, the second variation, and the metrics that are not reversible.
+
+\section{Proofs of the results on Finsler metrics}\label{fi:proofs}
+
+\begin{lemma}\label{fi:moments}
+Every compact set $K\subset\R^n$ of positive measure satisfies $v(K)\ge|K|$. Equality holds if and only if $K$ is equal to an ellipsoid with centre $0$ up to a set of measure zero.
+\end{lemma}
+\begin{proof}
+Both sides are multiplied by $|\det A|$ if $K$ is replaced by $AK$. The matrix $S_K$ is positive definite, so we may assume that $S_K=\sigma I$ with $\sigma>0$. Let $rB$ be the ball about $0$ with $|rB|=|K|$, so $r^n=|K|/\omega_n$. Then
+\[
+    n\sigma=\int_K|p|^2dp\ \ge\int_{rB}|p|^2dp=\frac{n\,\omega_n}{n+2}\,r^{n+2},
+\]
+with equality only if $K=rB$ up to measure zero, because $|p|\ge r$ outside of $rB$ and $|p|\le r$ in $rB$. So $v(K)=\beta_n\sigma^{\frac n{n+2}}\ge\beta_n\big(\frac{\omega_n}{n+2}\big)^{\frac n{n+2}}r^n=\omega_nr^n=|K|$.
+\end{proof}
+
+Theorem~\ref{fi:main}(a) follows from Lemma~\ref{fi:moments} and (\ref{fi:HT}), since the bodies $K_x$ depend continuously on $x$.
+
+\paragraph{Integration over co-spheres.} For $x\in Q$ let $\kappa_x$ be the measure on $\partial K_x$ with
+\[
+      \int_{K_x}f(p)\,dp=\int_0^1t^{n-1}\int_{\partial K_x}f(tp)\,d\kappa_x(p)\,dt .
+\]
+On $\{(t,w):t>0,\ w\in S^*Q\}\cong T^*Q\setminus0$ the symplectic form is $d(t\lambda)=dt\wedge\lambda+t\,d\lambda$, and its $n$-th power is $n\,t^{n-1}dt\wedge\lambda\wedge(d\lambda)^{n-1}$. Since $\frac1{n!}|(d(t\lambda))^n|$ is the measure $dp\,dx$, we get for continuous functions $f$ on $S^*Q$
+\begin{equation}\label{fi:fibres}
+      \int_Q\int_{\partial K_x}f\,d\kappa_x\,dx=\frac1{(n-1)!}\int_{S^*Q}f\,|\lambda\wedge(d\lambda)^{n-1}| .
+\end{equation}
+
+\begin{lemma}\label{fi:first}
+Let $H_s$ be a smooth family of Finsler metrics on $Q$ and $a=-\frac{\partial}{\partial s}\log H_s|_{s=0}$ on $S^*Q=\{H_0=1\}$. Then
+\[
+      \frac d{ds}\Big|_{s=0}\Vc(Q,H_s)=\frac1{(n+2)\,\omega_n\,(n-1)!}\int_{S^*Q}\Phi\,a\,|\lambda\wedge(d\lambda)^{n-1}| .
+\]
+\end{lemma}
+\begin{proof}
+The point of $\partial K_x^s$ in the direction of $p\in\partial K_x$ is $p/H_s(p)=(1+sa(p)+O(s^2))\,p$. So the derivative of $S_{K_x^s}$ at $s=0$ is $\int_{\partial K_x}a\,p\otimes p\,d\kappa_x$. The derivative of $\log v(K_x^s)=\frac1{n+2}\log\det S_{K_x^s}+\mathrm{const}$ is $\frac1{n+2}\int_{\partial K_x}a\,S_{K_x}^{-1}(p,p)\,d\kappa_x$. We multiply by $v(K_x)$, integrate over $Q$ and use (\ref{fi:fibres}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{fi:variation}(a)]
+Let $u$ be given, and let $U$ be the function on $T^*Q\setminus0$ that is homogeneous of degree one with $U=-u$ on $S^*Q$. The Hamiltonian flow $\chi_s$ of $U$ commutes with the multiplication by positive numbers and preserves $\lambda$. We take the sign of the Hamiltonian field $Y$ such that $\lambda(Y)=U$, that is, $\iota_Yd\lambda=-dU$. For small $s$ let $H_s=H\circ\chi_s^{-1}$ and $\psi_s=\chi_s\circ\psi$. The functions $H_s$ are homogeneous of degree one, and the co-balls are strongly convex for small $s$ since $Q$ is compact. Moreover $\psi_s(V)=\{H_s=1\}$ and $\psi_s^*\lambda=\alpha$. So this is a smooth family in $\Fc(V,\alpha)$.
+
+Now let any smooth family be given, and let $Y$ be the vector field along $S^*Q$ with $Y=\frac{\partial}{\partial s}\psi_s|_{s=0}$ at $\psi(w)$. Differentiating $\psi_s^*\lambda=\alpha$ we get that $d(\lambda(Y))+\iota_Yd\lambda$ vanishes on the tangent vectors of $S^*Q$. We insert the Reeb field $X$:
+\[
+      X(\lambda(Y))+d\lambda(Y,X)=0 .
+\]
+Let $E$ be the Euler field on the fibres, so $\iota_Ed\lambda=\lambda$. Since $H_s(\psi_s(w))=1$, we have $dH(Y)=-\frac{\partial}{\partial s}H_s=a$ on $S^*Q$, and because $dH(E)=1$ there, $Y-aE$ is tangent to $S^*Q$. The form $\iota_Xd\lambda$ vanishes on $TS^*Q$. So $d\lambda(Y,X)=a\,\lambda(X)=a$, and $a=-X(\lambda(Y))$. This proves the converse statement with $u=-\lambda(Y)$. For the family constructed above $\lambda(Y)=U=-u$ on $S^*Q$, so $a=Xu$.
+
+If $H$ is reversible and $u$ is odd, then $U(-p)=-U(p)$. The map $p\mapsto-p$ changes the sign of $\lambda$, so it commutes with $\chi_s$, and $H_s$ is reversible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{fi:main}(b), (c)]
+By Lemma~\ref{fi:first} and Theorem~\ref{fi:variation}(a) the metric is a critical point if and only if $\int_{S^*Q}\Phi\,Xu\,|\lambda\wedge(d\lambda)^{n-1}|=0$ for all smooth functions $u$. The flow of $X$ preserves the measure. So this says that $X\Phi=0$. In the class of reversible metrics we have this equation for all odd functions $u$. The function $\Phi$ is even and $X$ maps even functions to odd functions, so for even $u$ the integral is zero anyway, and the conclusion is the same. This proves (b).
+
+If there is a dense orbit and $X\Phi=0$, then $\Phi$ is a constant $c$. So $\partial K_x\subset\{p:S_{K_x}^{-1}(p,p)=c/v(K_x)\}$, and since $\partial K_x$ is the boundary of a body that is star-shaped about $0$, $K_x$ is the ellipsoid $\{S_{K_x}^{-1}(p,p)\le c/v(K_x)\}$. Hence $H$ is Riemannian. Conversely, a Riemannian metric is a minimum of $\Vc$ by (a), and so it is a critical point.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{fi:variation}(b), (c)]
+(b) Let $x\in Q$, and identify $T_x^*Q$ with $\R^n$ such that $K_x$ is the unit ball. Let $1+sa+s^2b+O(s^3)$ be the radial function of $K_x^s$ on the unit sphere, and let $\langle\,\cdot\,\rangle$ be the mean over the unit sphere. In polar coordinates
+\[
+   \frac{|K_x^s|}{\omega_n}=\big\langle(1+sa+s^2b)^n\big\rangle+O(s^3),\qquad \frac{n+2}{\omega_n}S_{K_x^s}=\big\langle n\,\theta\otimes\theta\,(1+sa+s^2b)^{n+2}\big\rangle+O(s^3) .
+\]
+Let $A=\langle n\,\theta\otimes\theta\,a\rangle$. Since $\log\det(I+E)=\tr E-\frac12\tr E^2+\dots$, we get
+\[
+\begin{aligned}
+   \log\frac{v(K_x^s)}{\omega_n}&=ns\langle a\rangle+ns^2\langle b\rangle+\tfrac{n(n+1)}2s^2\langle a^2\rangle-\tfrac{n+2}2s^2\,\tr A^2+O(s^3),\\
+   \log\frac{|K_x^s|}{\omega_n}&=ns\langle a\rangle+ns^2\langle b\rangle+\tfrac{n(n-1)}2s^2\langle a^2\rangle-\tfrac{n^2}2s^2\langle a\rangle^2+O(s^3) .
+\end{aligned}
+\]
+Only $a_0$ and $a_2$ contribute to $A$. For $a_2=\theta^TC\theta$ with a symmetric matrix $C$ of trace zero we have $\langle n\,\theta\otimes\theta\,a_2\rangle=\frac2{n+2}C$ and $\langle a_2^2\rangle=\frac2{n(n+2)}\tr C^2$. So $\tr A^2=n\,a_0^2+\frac{2n}{n+2}\langle a_2^2\rangle$, and the difference of the two lines is
+\[
+    \log\frac{v(K_x^s)}{|K_x^s|}=s^2\,n\big(\langle a^2\rangle-a_0^2-\langle a_2^2\rangle\big)+O(s^3)=s^2\,n\sum_{l\ne0,2}\langle a_l^2\rangle+O(s^3) .
+\]
+The integral of $|K_x^s|/\omega_n$ over $Q$ is $\vol(\alpha)$ for all $s$. So $\Vc(Q,H_s)-\vol(\alpha)=s^2n\int_Q\sum_{l\ne0,2}\langle a_l^2\rangle_x\,d\vol(x)+O(s^3)$.
+
+(c) If the second derivative is zero, then $Xu=a_0+a_2$ is the restriction of a quadratic form on each fibre, that is, of a symmetric tensor field of degree two. For negative curvature it follows from the theorem of Croke and Sharafutdinov \cite{CSh} that there is a one-form $w$ with $Xu=Xw$. So $u-w$ is constant along the orbits, and it is constant because there is a dense orbit.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{fi:lengths}]
+The conjugacy $\psi_s\circ\psi_0^{-1}$ of the geodesic flows is homotopic to the identity of $S^*Q$ in $T^*Q\setminus0$, and it preserves the contact forms. So it maps closed geodesics to closed geodesics of the same length in the same free homotopy class. So the metric $H_s$ has an Anosov geodesic flow like $N$, and every nontrivial free homotopy class contains exactly one closed geodesic, because this is true for $N$. Its length is the minimum in the class. So the marked length spectra are equal. The function $u$ is not the sum of a constant and a one-form, since it is odd and not a one-form. By Theorem~\ref{fi:variation}(c) the function $s\mapsto\Vc(H_s)$ has the derivative zero and a positive second derivative at $s=0$. So it is strictly increasing on an interval $[0,\epsilon')$. Isometric metrics have the same $\Vc$.
+\end{proof}
+
+\section{Remarks on Part 3}\label{fi:remarks}
+
+(a) Let $g$ be the Riemannian metric on $Q$ with $g(w,w)=\frac{n+2}{|K_x|}\int_{K_x}p(w)^2dp$. Its unit co-balls are, up to a factor on each fibre, the Legendre ellipsoids of $K_x$, which are the ellipsoids $L_x$ in Section~\ref{fi:results}, see \cite[Remark~12.2]{MT}. The metric $g$ is the one of \cite{MT} with co-balls in place of balls. Then $\det\big(\frac{S_{K_x}}{|K_x|}\big)=\big(\frac{v(K_x)}{\beta_n}\big)^{n+2}|K_x|^{-n}$, so $\vol(g)\ge\Vc(Q,H)\ge\vol(\alpha)$, with equality in both places only for Riemannian metrics. Theorem~\ref{fi:main}(a) is true for $\vol(g)$ as well. We use the exponent in (\ref{fi:v}) because then $\Phi$ is a quadratic form on each fibre without a further term.
+
+(b) The convexity of $K_x$ was used only for the definition of a Finsler metric. The proofs are also valid for functions $H$ whose co-balls are only star-shaped.
+
+(c) If the Reeb flow has no dense orbit, then there can be many Riemannian metrics in the class. For example all geodesics of a Zoll metric on the two-sphere are closed with the same length, and there are infinite dimensional families of Riemannian metrics of this kind, see Guillemin \cite{Gui}. After scaling to the same length all of them are in one class: the geodesic flow makes the unit co-sphere bundle a circle bundle, the contact form is a connection form, and the curvature forms of two such connections are area forms with the same total area, so they correspond under a diffeomorphism of the orbit spaces by Moser's theorem. The orbit spaces are two-spheres, the two circle bundles have the same Euler number up to the orientation, and $H^1(S^2;\R)=0$, so this diffeomorphism lifts to a map of the circle bundles that preserves the connection forms. Each of these metrics is a minimum of $\Vc$ in the class.
+
+(d) Theorem~\ref{fi:main}(c) suggests looking for a critical point on a higher level between two Riemannian metrics in the class by a mountain pass argument. If such an argument worked, it would prove the conjecture of Burns and Katok. An argument of this kind also needs a path in the class between the two metrics. For surfaces and star-shaped co-balls Burns and Hind \cite[Theorem~4]{BH} have such a path. We do not know a compactness property of $\Vc$ that makes it possible, see Question~\ref{q:pass}.
+
+\section{Open questions}\label{sec:questions}
+
+\begin{question}\label{q:even}
+Let $M$ and $N$ be closed negatively curved manifolds of even dimension $n\ge8$ with the same marked length spectrum. Suppose that $\chi(M)\Theta_n\ne0$, and, if $M$ is not orientable, that $\chi(M)$ is odd and the order of $\Theta_n$ is even. (In all other cases they are diffeomorphic by Theorem~\ref{sm:main}, its proof and Remark~\ref{sm:nonor}.) Must $M$ and $N$ be diffeomorphic? By Remark~(a) in Section~\ref{sm:remarks} this is true if for one $x$ the diffeomorphism $\psi:S_xM\to S_{f(x)}N$ in the proof of Theorem~\ref{sm:main} extends to a diffeomorphism of the unit discs.
+\end{question}
+
+\begin{question}\label{q:four}
+Let $M$ and $N$ be closed negatively curved manifolds of dimension four with the same marked length spectrum. Must they be diffeomorphic, or at least homeomorphic? By Corollary~\ref{sm:flows} their products with $S^1$ are diffeomorphic.
+\end{question}
+
+\begin{question}\label{q:orbit}
+Let the geodesic flows of two closed negatively curved manifolds of dimension $n\ge3$ be orbit equivalent by a $C^1$ diffeomorphism. Are the marked length spectra proportional? This is true if the curvature of one of them is, after scaling, strictly between $-4$ and $-1$, by Remark~(c) in Section~\ref{sm:remarks}.
+\end{question}
+
+\begin{question}\label{q:cat}
+Let $\Gamma$ act properly and cocompactly by isometries on two $\mathrm{CAT}(-1)$ spaces $X$ and $Y$, and let every element of $\Gamma$ have the same translation length on $X$ and on $Y$. Is the diagonal action on $X\times Y$ convex cocompact?
+\end{question}
+
+\begin{question}\label{q:pass}
+Let $N$ be a closed negatively curved manifold, and let $\Fc(SN,\alpha)$ and $\Vc$ be as in Part~3. Can two Riemannian metrics in this class be joined by a path in the class, and does $\Vc$ have a compactness property that makes a mountain pass argument possible, so that two such metrics that are not isometric in the marking would give a critical point of $\Vc$ on a level above the volume of $N$? By Theorem~\ref{fi:main}(c) this would prove the conjecture of Burns and Katok.
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Ab} M.~Abouzaid, \emph{Framed bordism and Lagrangian embeddings of exotic spheres}, Ann. of Math. (2) \textbf{175} (2012), 71--185, \href{https://arxiv.org/abs/0812.4781}{arXiv:0812.4781}
+\bibitem{AB} J.~C.~\'Alvarez Paiva and F.~Balacheff, \emph{Contact geometry and isosystolic inequalities}, Geom. Funct. Anal. \textbf{24} (2014), 648--669, \href{https://arxiv.org/abs/1109.4253}{arXiv:1109.4253}
+\bibitem{Ba} T.~Barthelm\'e, \emph{On deformations of the spectrum of a Finsler--Laplacian that preserve the length spectrum}, Bull. Soc. Math. France \textbf{145} (2017), 421--448, \href{https://arxiv.org/abs/1410.1069}{arXiv:1410.1069}
+\bibitem{BCG} G.~Besson, G.~Courtois, and S.~Gallot, \emph{Entropies et rigidit\'es des espaces localement sym\'etriques de courbure strictement n\'egative}, Geom. Funct. Anal. \textbf{5} (1995), 731--799.
+\bibitem{BiM} K.~Biswas, \emph{On Moebius and conformal maps between boundaries of $\mathrm{CAT}(-1)$ spaces}, Ann. Inst. Fourier \textbf{65} (2015), 1387--1422, \href{https://arxiv.org/abs/1203.6212}{arXiv:1203.6212}
+\bibitem{Bi} K.~Biswas, \emph{Hyperbolic $p$-barycenters, circumcenters, and Moebius maps}, \href{https://arxiv.org/abs/1711.02559}{arXiv:1711.02559}
+\bibitem{BH} D.~Burns and R.~Hind, \emph{Symplectic rigidity for Anosov hypersurfaces}, \href{https://arxiv.org/abs/math/0010288}{arXiv:math/0010288}
+\bibitem{BK} K.~Burns and A.~Katok, \emph{Manifolds with nonpositive curvature}, Ergodic Theory Dynam. Systems \textbf{5} (1985), 307--317.
+\bibitem{BT} M.~Bustamante and B.~Tshishiku, \emph{Symmetries of exotic aspherical space forms}, \href{https://arxiv.org/abs/2109.09196}{arXiv:2109.09196}
+\bibitem{Ce} P.~Centore, \emph{Volume forms in Finsler spaces}, Houston J. Math. \textbf{25} (1999), 625--640.
+\bibitem{CoS} M.~Cossarini and S.~Sabourau, \emph{Marked length spectrum and area of surfaces with Anosov geodesic flow}, \href{https://arxiv.org/abs/2610.32489}{arXiv:2610.32489}
+\bibitem{Cr} C.~B.~Croke, \emph{Rigidity for surfaces of nonpositive curvature}, Comment. Math. Helv. \textbf{65} (1990), 150--169.
+\bibitem{CSh} C.~B.~Croke and V.~A.~Sharafutdinov, \emph{Spectral rigidity of a compact negatively curved manifold}, Topology \textbf{37} (1998), 1265--1273.
+\bibitem{CW} J.~Cui and R.~Wan, \emph{A general construction of simultaneously hyperbolic elements}, \href{https://arxiv.org/abs/2505.09454}{arXiv:2505.09454}
+\bibitem{DA} I.~D'Ambrosio, \emph{A solution to the Burns-Katok conjecture in dimension three}, 2026, \href{https://hexagonmath.org/pdf/2612.08108v2}{Hexagon 2612.08108v2}
+\bibitem{DAg} I.~D'Ambrosio, \emph{Marked length spectrum rigidity holds outside a set of infinite codimension}, 2026, \href{https://zenodo.org/records/25591651}{Zenodo 25591651}
+\bibitem{DL} S.~Dey and B.~Liu, \emph{Rigidity of convex co-compact diagonal actions}, Groups Geom. Dyn. (2025), \href{https://arxiv.org/abs/2408.03462}{arXiv:2408.03462}
+\bibitem{Du} C.~E.~Dur\'an, \emph{A volume comparison theorem for Finsler manifolds}, Proc. Amer. Math. Soc. \textbf{126} (1998), 3079--3082.
+\bibitem{ES} J.~Eells and J.~H.~Sampson, \emph{Harmonic mappings of Riemannian manifolds}, Amer. J. Math. \textbf{86} (1964), 109--160.
+\bibitem{EKS} T.~Ekholm, T.~Kragh, and I.~Smith, \emph{Lagrangian exotic spheres}, J. Topol. Anal. \textbf{8} (2016), 375--397, \href{https://arxiv.org/abs/1503.00473}{arXiv:1503.00473}
+\bibitem{FJ1} F.~T.~Farrell and L.~E.~Jones, \emph{Compact negatively curved manifolds (of dim $\ne3,4$) are topologically rigid}, Proc. Nat. Acad. Sci. U.S.A. \textbf{86} (1989), 3461--3463.
+\bibitem{FJ2} F.~T.~Farrell and L.~E.~Jones, \emph{Negatively curved manifolds with exotic smooth structures}, J. Amer. Math. Soc. \textbf{2} (1989), 899--908.
+\bibitem{FJout} F.~T.~Farrell and L.~E.~Jones, \emph{Smooth non-representability of $\mathrm{Out}\,\pi_1M$}, Bull. London Math. Soc. \textbf{22} (1990), 485--488.
+\bibitem{FJnon} F.~T.~Farrell and L.~E.~Jones, \emph{Nonuniform hyperbolic lattices and exotic smooth structures}, J. Differential Geom. \textbf{38} (1993), 235--261.
+\bibitem{FJ3} F.~T.~Farrell and L.~E.~Jones, \emph{Topological rigidity for compact nonpositively curved manifolds}, Proc. Sympos. Pure Math. \textbf{54}, Part 3 (1993), 229--274.
+\bibitem{FJO} F.~T.~Farrell, L.~E.~Jones, and P.~Ontaneda, \emph{Hyperbolic manifolds with negatively curved exotic triangulations in dimensions greater than five}, J. Differential Geom. \textbf{48} (1998), 319--322.
+\bibitem{FOout} F.~T.~Farrell and P.~Ontaneda, \emph{Piecewise linear non-representability of $\mathrm{Out}\,\pi_1M$}, Bull. London Math. Soc. \textbf{34} (2002), 582--586.
+\bibitem{FO} F.~T.~Farrell and P.~Ontaneda, \emph{Exotic structures and the limitations of certain analytic methods in geometry}, Asian J. Math. \textbf{8} (2004), 639--652, \href{https://arxiv.org/abs/math/0402173}{arXiv:math/0402173}
+\bibitem{GoelS} D.~Goel, \emph{Every time-preserving conjugacy between smooth contact Anosov flows is smooth}, 2026, \href{https://doi.org/10.5281/zenodo.25645755}{doi:10.5281/zenodo.25645755}
+\bibitem{GoelBZ} D.~Goel, \emph{The Croke--Dairbekov--Sharafutdinov (2000) conjecture holds for almost locally symmetric manifolds}, version 3, 2026, \href{https://doi.org/10.5281/zenodo.25855933}{doi:10.5281/zenodo.25855933}
+\bibitem{GoelCA} D.~Goel, \emph{The Burns--Katok (1985) conjecture holds for an open dense set of metrics, and up to finite ambiguity for all}, version 2, 2027, \href{https://doi.org/10.5281/zenodo.25859672}{doi:10.5281/zenodo.25859672}
+\bibitem{GRH} A.~Gogolev and F.~Rodriguez Hertz, \emph{Smooth rigidity for higher dimensional contact Anosov flows}, \href{https://arxiv.org/abs/2206.06449}{arXiv:2206.06449}
+\bibitem{Gr} M.~Gromov, \emph{Three remarks on geodesic dynamics and fundamental group}, Enseign. Math. (2) \textbf{46} (2000), 391--402.
+\bibitem{GL} C.~Guillarmou and T.~Lefeuvre, \emph{The marked length spectrum of Anosov manifolds}, Ann. of Math. (2) \textbf{190} (2019), 321--344, \href{https://arxiv.org/abs/1806.04218}{arXiv:1806.04218}
+\bibitem{Gui} V.~Guillemin, \emph{The Radon transform on Zoll surfaces}, Adv. Math. \textbf{22} (1976), 85--119.
+\bibitem{Ha1} U.~Hamenst\"adt, \emph{Time-preserving conjugacies of geodesic flows}, Ergodic Theory Dynam. Systems \textbf{12} (1992), 67--74.
+\bibitem{Ha2} U.~Hamenst\"adt, \emph{Regularity of time-preserving conjugacies for contact Anosov flows with $C^1$-Anosov splitting}, Ergodic Theory Dynam. Systems \textbf{13} (1993), 65--72.
+\bibitem{Ha95} U.~Hamenst\"adt, \emph{Invariant two-forms for geodesic flows}, Math. Ann. \textbf{301} (1995), 677--698.
+\bibitem{Ha} U.~Hamenst\"adt, \emph{Cocycles, symplectic structures and intersection}, Geom. Funct. Anal. \textbf{9} (1999), 90--140.
+\bibitem{Hart} P.~Hartman, \emph{On homotopic harmonic maps}, Canad. J. Math. \textbf{19} (1967), 673--687.
+\bibitem{HP} M.~Hirsch and C.~Pugh, \emph{Smoothness of horocycle foliations}, J. Differential Geom. \textbf{10} (1975), 225--238.
+\bibitem{IWX} D.~C.~Isaksen, G.~Wang, and Z.~Xu, \emph{Stable homotopy groups of spheres}, Proc. Natl. Acad. Sci. U.S.A. \textbf{117} (2020), 24757--24763, \href{https://arxiv.org/abs/2001.04247}{arXiv:2001.04247}
+\bibitem{Kap} M.~Kapovich, \emph{Problems on boundaries of groups and Kleinian groups}, collected at a workshop of the American Institute of Mathematics in 2005, 2007.
+\bibitem{Ka} R.~Kasilingam, \emph{Smooth and PL-rigidity problems on locally symmetric spaces}, J. Adv. Stud. Topol. \textbf{7} (2016), \href{https://arxiv.org/abs/1510.04140}{arXiv:1510.04140} (2015)
+\bibitem{KM} M.~Kervaire and J.~Milnor, \emph{Groups of homotopy spheres: I}, Ann. of Math. (2) \textbf{77} (1963), 504--537.
+\bibitem{KS} R.~C.~Kirby and L.~C.~Siebenmann, \emph{Foundational essays on topological manifolds, smoothings, and triangulations}, Ann. of Math. Studies \textbf{88}, Princeton University Press, 1977.
+\bibitem{KL} B.~Kleiner and B.~Leeb, \emph{Rigidity of invariant convex sets in symmetric spaces}, Invent. Math. \textbf{163} (2006), 657--676.
+\bibitem{LYZ} E.~Lutwak, D.~Yang, and G.~Zhang, \emph{A new ellipsoid associated with convex bodies}, Duke Math. J. \textbf{104} (2000), 375--390.
+\bibitem{MT} V.~S.~Matveev and M.~Troyanov, \emph{The Binet--Legendre metric in Finsler geometry}, Geom. Topol. \textbf{16} (2012), 2135--2170, \href{https://arxiv.org/abs/1104.1647}{arXiv:1104.1647}
+\bibitem{MP} V.~D.~Milman and A.~Pajor, \emph{Isotropic position and inertia ellipsoids and zonoids of the unit ball of a normed $n$-dimensional space}, in: Geometric aspects of functional analysis (1987--88), Lecture Notes in Math. \textbf{1376}, Springer, 1989, 64--104.
+\bibitem{Mo} G.~D.~Mostow, \emph{Strong rigidity of locally symmetric spaces}, Ann. of Math. Studies \textbf{78}, Princeton University Press, 1973.
+\bibitem{On} P.~Ontaneda, \emph{Hyperbolic manifolds with negatively curved exotic triangulations in dimension six}, J. Differential Geom. \textbf{40} (1994), 7--22.
+\bibitem{O} J.-P.~Otal, \emph{Le spectre marqu\'e des longueurs des surfaces \`a courbure n\'egative}, Ann. of Math. (2) \textbf{131} (1990), 151--162.
+\bibitem{Pa} G.~P.~Paternain, \emph{On the regularity of the Anosov splitting for twisted geodesic flows}, Math. Res. Lett. \textbf{4} (1997), 871--888.
+\bibitem{Pe} G.~Perelman, \emph{Ricci flow with surgery on three-manifolds}, \href{https://arxiv.org/abs/math/0303109}{arXiv:math/0303109}
+\bibitem{Q} J.-F.~Quint, \emph{Groupes convexes cocompacts en rang sup\'erieur}, Geom. Dedicata \textbf{113} (2005), 1--19.
+\bibitem{Su} D.~Sullivan, \emph{Hyperbolic geometry and homeomorphisms}, in: Geometric topology (Athens, Ga., 1977), Academic Press, 1979, 543--555.
+\bibitem{WX} G.~Wang and Z.~Xu, \emph{The triviality of the 61-stem in the stable homotopy groups of spheres}, Ann. of Math. (2) \textbf{186} (2017), 501--580, \href{https://arxiv.org/abs/1601.02184}{arXiv:1601.02184}
+\bibitem{WP} P.~Wu and Q.~Peng, \emph{Smooth conjugacy of contact Anosov flows and volume from marked lengths}, 2026, \href{https://zenodo.org/records/25645687/files/main.pdf}{Zenodo 25645687}
+\bibitem{WPB} P.~Wu and Q.~Peng, \emph{Marked length spectrum rigidity under a curvature condition on balls}, 2026, \href{https://zenodo.org/records/25646810/files/main.pdf}{Zenodo 25646810}
+\end{thebibliography}
+
+\end{document}
